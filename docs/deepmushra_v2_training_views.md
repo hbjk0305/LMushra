@@ -10,6 +10,10 @@ On NNN the ready-to-use prose SFT manifest is
 
 Use the sibling `structured.jsonl` for the three-field assistant target, or `train.ids.jsonl` for sampling from the shared audio pool. The frozen pilot contains 4,000 distinct pairs across 916 training groups, with 400 virtual identities and 900 examples of each artifact. The full V2 training SFT file contains 25,872 identities in 898,047 rows (2.88%). Selecting that file directly gives a different exposure ratio. For a larger run, apply the same quotas to **training-eligible IDs**; for example, 100,000 exposures require 10,000 identities and 22,500 of each artifact. Multiples of 40 permit exact integer quotas. The published sampler exhausts each class before replacement and cycles source groups and available strata. Exposures can reuse existing pairs. Keep validation on its original partition and report results by class.
 
+### Caption comparison on the fixed-10 pilot
+
+The improved caption layer uses the same 4,000 training exposures. On NNN use `/scratch/tingyup2/projects/AudioLM/annotations/fixed10-caption-repair-v1/release/train.jsonl` for prose, or the sibling `train.structured.jsonl` for structured output. Use the original `identity_10` files above as matched controls. [Caption policy, artifact-specific results and paired examples](fixed10_caption_repair_pilot.md)
+
 ## V1 and V2 populations
 
 | Property | V1 | V2 |

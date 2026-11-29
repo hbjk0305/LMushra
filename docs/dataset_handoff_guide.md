@@ -4,6 +4,8 @@ The three V1 exports below live on **NNN** (`nnn.cs.illinois.edu`). Choose one d
 
 For current V2 experiments use the source-disjoint, fixed 10% identity sampling view. The V1 catalog below records the original caption populations and strategies. [V2 datasets and training views](deepmushra_v2_training_views.md) · [Measured caption fallback policy](v2_caption_fallback_audit.md)
 
+The improved fixed-10 pilot provides prose and structured exports for a same-audio caption comparison. Use its per-pair sidecar to trace the V1 wording, original V2 target, edit decision and measured support. [Improved caption pilot and exact NNN paths](fixed10_caption_repair_pilot.md)
+
 ## Full Synthetic Dataset
 
 ```text

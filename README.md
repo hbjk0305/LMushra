@@ -4,6 +4,8 @@
 
 Use the NNN `phase1_real_speech_music_v2/views/pilots/identity_10/` manifest for the next paired-input experiments. Its 4,000 exposures include 400 exact identities and 900 each of LP, SH, UN and QN. The 10% identity share is a team design choice. The full V2 SFT export has a different natural class mix. [V2 paths and view selection](docs/deepmushra_v2_training_views.md) · [Caption fallback investigation](docs/v2_caption_fallback_audit.md)
 
+For the matched natural-language caption experiment, use `annotations/fixed10-caption-repair-v1/release/train.jsonl` on NNN. It preserves the 4,000 ordered pairs and changes the assistant descriptions. The original fixed-ratio caption view remains the control. [Improved caption pilot, counts and examples](docs/fixed10_caption_repair_pilot.md)
+
 ## Available Training and Inference Datasets
 
 For V1 experiments, choose a published audio–text export on **NNN**. Each example pairs a 10-second, 44.1 kHz mono reference with its degraded version. Counts below refer to distinct audio pairs within each dataset.
