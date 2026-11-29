@@ -1,8 +1,12 @@
 # DeepMUSHRA datasets and generators
 
+## Current V2 training setting
+
+Use the NNN `phase1_real_speech_music_v2/views/pilots/identity_10/` manifest for the next paired-input experiments. Its 4,000 exposures include 400 exact identities and 900 each of LP, SH, UN and QN. The 10% identity share is a team design choice. The full V2 SFT export has a different natural class mix. [V2 paths and view selection](docs/deepmushra_v2_training_views.md) · [Caption fallback investigation](docs/v2_caption_fallback_audit.md)
+
 ## Available Training and Inference Datasets
 
-Choose a published audio–text export on **NNN**. Each example pairs a 10-second, 44.1 kHz mono reference with its degraded version. Counts below refer to distinct audio pairs within each dataset.
+For V1 experiments, choose a published audio–text export on **NNN**. Each example pairs a 10-second, 44.1 kHz mono reference with its degraded version. Counts below refer to distinct audio pairs within each dataset.
 
 | Dataset | Examples | Train / Validation | Caption strategies | Recommended use |
 |---|---:|---:|---|---|

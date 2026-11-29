@@ -1,6 +1,8 @@
 # Audio–text dataset catalog
 
-All three exports live on **NNN** (`nnn.cs.illinois.edu`). Choose one dataset, then one caption strategy within it. Keep its paired train/validation files and metadata sidecars together. Each LLM description is a metadata-grounded pseudo-label. Human perceptual caption accuracy has not been independently measured.
+The three V1 exports below live on **NNN** (`nnn.cs.illinois.edu`). Choose one dataset, then one caption strategy within it. Keep its paired train/validation files and metadata sidecars together. Each LLM description is a metadata-grounded pseudo-label. Human perceptual caption accuracy has not been independently measured.
+
+For current V2 experiments use the source-disjoint, fixed 10% identity sampling view. The V1 catalog below records the original caption populations and strategies. [V2 datasets and training views](deepmushra_v2_training_views.md) · [Measured caption fallback policy](v2_caption_fallback_audit.md)
 
 ## Full Synthetic Dataset
 
