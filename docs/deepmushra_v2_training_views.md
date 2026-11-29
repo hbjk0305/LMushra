@@ -14,6 +14,8 @@ Use the sibling `structured.jsonl` for the three-field assistant target, or `tra
 
 The improved caption layer uses the same 4,000 training exposures. On NNN use `/scratch/tingyup2/projects/AudioLM/annotations/fixed10-caption-repair-v1/release/train.jsonl` for prose, or the sibling `train.structured.jsonl` for structured output. Use the original `identity_10` files above as matched controls. [Caption policy, artifact-specific results and paired examples](fixed10_caption_repair_pilot.md)
 
+For the improved prose target, use the 4,000-row pilot with the 729-row source-disjoint V2 validation file. [Training quick start and DAC launch commands](train_fixed10_v2.md)
+
 ## V1 and V2 populations
 
 | Property | V1 | V2 |

@@ -1,10 +1,14 @@
 # DeepMUSHRA datasets and generators
 
-## Current V2 training setting
+## Train on the current V2 caption pilot
 
-Use the NNN `phase1_real_speech_music_v2/views/pilots/identity_10/` manifest for the next paired-input experiments. Its 4,000 exposures include 400 exact identities and 900 each of LP, SH, UN and QN. The 10% identity share is a team design choice. The full V2 SFT export has a different natural class mix. [V2 paths and view selection](docs/deepmushra_v2_training_views.md) · [Caption fallback investigation](docs/v2_caption_fallback_audit.md)
+On **NNN**, use the following training manifest with the DAC launcher on `hwangbo/train`.
 
-For the matched natural-language caption experiment, use `annotations/fixed10-caption-repair-v1/release/train.jsonl` on NNN. It preserves the 4,000 ordered pairs and changes the assistant descriptions. The original fixed-ratio caption view remains the control. [Improved caption pilot, counts and examples](docs/fixed10_caption_repair_pilot.md)
+```text
+/scratch/tingyup2/projects/AudioLM/annotations/fixed10-caption-repair-v1/release/train.jsonl
+```
+
+**[Training quick start: manifests and DAC commands](docs/train_fixed10_v2.md)**. The pilot contains 400 exact identities and 900 each of LP, SH, UN and QN. Pair it with the 729-row source-disjoint V2 prose validation manifest. The original fixed-10 view provides matched control captions on the same audio. [Pilot results and examples](docs/fixed10_caption_repair_pilot.md) · [All V2 training views](docs/deepmushra_v2_training_views.md) · [Earlier fallback audit](docs/v2_caption_fallback_audit.md)
 
 ## Available Training and Inference Datasets
 
