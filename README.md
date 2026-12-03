@@ -2,7 +2,7 @@
 
 ## Train on curated V2 with speech and music validation
 
-For upcoming runs on **NNN**, use these two files together. The training order has 434,200 exposures at 10% exact identity. The development set has 960 distinct pairs across seven corpora, evenly divided between speech and music. All 50 development source groups are held out of the companion training file.
+On **NNN**, pair the balanced training manifest (10% identical pairs and 22.5% each of LP, SH, UN and QN) with the 960-pair speech and music validation manifest.
 
 ```bash
 root=/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1/mixed_dev_v1
@@ -10,9 +10,7 @@ train="$root/train.balanced.jsonl"
 valid="$root/valid.caption.jsonl"
 ```
 
-The dataset guide gives the file table, a complete example row from each file, the metadata fields, and the measured overlap checks. Use the broader parent catalog when you also need unselected pairs or diagnostic controls. [Curated V2 dataset and validation guide](docs/curated_v2_dataset.md)
-
-The earlier 4,000-pair pilot and 729-pair piano development panel are available for reproducing historical experiments. [Pilot training commands](docs/train_fixed10_v2.md) · [All V2 training views](docs/deepmushra_v2_training_views.md)
+[V2 files, example rows, sampling intervals and validation split](docs/curated_v2_dataset.md)
 
 ## Available Training and Inference Datasets
 
