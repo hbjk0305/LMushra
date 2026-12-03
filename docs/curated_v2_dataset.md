@@ -1,4 +1,4 @@
-# DeepMUSHRA V2 dataset
+# LMUSHRA V2 dataset
 
 On NNN, run this from your training checkout on the [hwangbo/train branch](https://github.com/hbjk0305/LMushra/tree/hwangbo/train).
 
