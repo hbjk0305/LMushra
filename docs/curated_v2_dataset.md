@@ -1,9 +1,13 @@
 # DeepMUSHRA V2 dataset
 
-On NNN, pair `train.balanced.jsonl` with `valid.caption.jsonl` from this directory:
+On NNN, run this from your training checkout on the [hwangbo/train branch](https://github.com/hbjk0305/LMushra/tree/hwangbo/train).
 
-```text
-/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1/mixed_dev_v1/
+```bash
+root=/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1
+train="$root/mixed_dev_v1/train.balanced.jsonl"
+valid="$root/mixed_dev_v1/valid.caption.jsonl"
+
+bash scripts/train_dac_dummy_100.sh --dataset "$train" --val_dataset "$valid" --max_steps -1 --num_train_epochs 1
 ```
 
 ## Files
