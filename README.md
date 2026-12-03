@@ -1,14 +1,18 @@
 # DeepMUSHRA datasets and generators
 
-## Train on the current V2 caption pilot
+## Train on curated V2 with speech and music validation
 
-On **NNN**, use the following training manifest with the DAC launcher on `hwangbo/train`.
+For upcoming runs on **NNN**, use these two files together. The training order has 434,200 exposures at 10% exact identity. The development set has 960 distinct pairs across seven corpora, evenly divided between speech and music. All 50 development source groups are held out of the companion training file.
 
-```text
-/scratch/tingyup2/projects/AudioLM/annotations/fixed10-caption-repair-v1/release/train.jsonl
+```bash
+root=/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1/mixed_dev_v1
+train="$root/train.balanced.jsonl"
+valid="$root/valid.caption.jsonl"
 ```
 
-**[Training quick start: manifests and DAC commands](docs/train_fixed10_v2.md)**. The pilot contains 400 exact identities and 900 each of LP, SH, UN and QN. Pair it with the 729-row source-disjoint V2 prose validation manifest. The original fixed-10 view provides matched control captions on the same audio. [Pilot results and examples](docs/fixed10_caption_repair_pilot.md) · [All V2 training views](docs/deepmushra_v2_training_views.md) · [Earlier fallback audit](docs/v2_caption_fallback_audit.md)
+The dataset guide gives the file table, a complete example row from each file, the metadata fields, and the measured overlap checks. Use the broader parent catalog when you also need unselected pairs or diagnostic controls. [Curated V2 dataset and validation guide](docs/curated_v2_dataset.md)
+
+The earlier 4,000-pair pilot and 729-pair piano development panel are available for reproducing historical experiments. [Pilot training commands](docs/train_fixed10_v2.md) · [All V2 training views](docs/deepmushra_v2_training_views.md)
 
 ## Available Training and Inference Datasets
 

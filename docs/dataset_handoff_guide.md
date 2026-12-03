@@ -2,7 +2,7 @@
 
 The three V1 exports below live on **NNN** (`nnn.cs.illinois.edu`). Choose one dataset, then one caption strategy within it. Keep its paired train/validation files and metadata sidecars together. Each LLM description is a metadata-grounded pseudo-label. Human perceptual caption accuracy has not been independently measured.
 
-For current V2 experiments use the source-disjoint, fixed 10% identity sampling view. The V1 catalog below records the original caption populations and strategies. [V2 datasets and training views](deepmushra_v2_training_views.md) · [Measured caption fallback policy](v2_caption_fallback_audit.md)
+For upcoming V2 experiments, use the balanced curated training file and its seven-corpus validation companion. [Current file table and complete examples](curated_v2_dataset.md) The V1 catalog below records the original caption populations and strategies. [V2 datasets and training views](deepmushra_v2_training_views.md) · [Measured caption fallback policy](v2_caption_fallback_audit.md)
 
 The improved fixed-10 pilot provides prose and structured exports for a same-audio caption comparison. Use its per-pair sidecar to trace the V1 wording, original V2 target, edit decision and measured support. [Improved caption pilot and exact NNN paths](fixed10_caption_repair_pilot.md)
 

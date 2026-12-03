@@ -1,6 +1,8 @@
 # Train on the DeepMUSHRA V2 caption pilot
 
-The training file on **NNN** is
+This guide reproduces the historical 4,000-pair pilot. For upcoming training, use the matched files in the [curated V2 dataset guide](curated_v2_dataset.md).
+
+The pilot training file on **NNN** is
 
 ```text
 /scratch/tingyup2/projects/AudioLM/annotations/fixed10-caption-repair-v1/release/train.jsonl

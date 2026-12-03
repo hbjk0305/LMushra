@@ -1,6 +1,10 @@
 # DeepMUSHRA V2 training views
 
-**Use `identity_10` for subsequent training experiments.** The team chose 10% exact identity and 22.5% each of bandwidth limitation (LP), spectral holes (SH), unmasked noise (UN) and signal-shaped additive noise (QN). This is an experimental setting. Its optimality and the prevalence of identities in deployment are unknown. The earlier 0%, 5%, 20% and original-artifact-proportion manifests remain historical controls. Further ratio ablations are deferred.
+For new runs, pair the curated V2 balanced training file with the seven-corpus development file from the same directory. The 4,000-row and full-population views below are earlier releases. [Current manifests, file examples and source reservations](curated_v2_dataset.md)
+
+## Earlier fixed-10 views
+
+**The original fixed-10 pilot used `identity_10`.** The team chose 10% exact identity and 22.5% each of bandwidth limitation (LP), spectral holes (SH), unmasked noise (UN) and signal-shaped additive noise (QN). This is an experimental setting. Its optimality and the prevalence of identities in deployment are unknown. The earlier 0%, 5%, 20% and original-artifact-proportion manifests remain historical controls. Further ratio ablations are deferred.
 
 On NNN the ready-to-use prose SFT manifest is
 
