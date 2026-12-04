@@ -134,16 +134,20 @@ training and inference. Local codec weights alone do not provide an offline
 copy of the Qwen model.
 ## Two-stage MUSHRA training
 
-Run both stages in sequence with `dac` or `encodec`.
+Run both stages in sequence for each encoder on a CUDA host.
 
 ```bash
-bash scripts/train_mushra_two_stage.sh serial dac --max_steps 500
+bash scripts/train_mushra_two_stage.sh serial dac
+bash scripts/train_mushra_two_stage.sh serial encodec
 ```
 
-Serial mode uses `/data/hwangbo5/calibrated_llm_sev` for the projector and
-`/data/hwangbo5/matched_ablations/calibrated_llm_sev` for LoRA. Optional
-`--max_steps` limits projector optimizer steps. Set `STAGE1_DATASET_DIR` or
-`NISQA_DATASET_DIR` to override the projector or LoRA source, respectively.
+Serial mode splits `mixed_dev_v1/train.balanced.jsonl` in
+`/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1`
+using seed 42. The projector uses 70% of the training rows (rounded down),
+and LoRA uses the remaining 30%. Both stages evaluate the full validation split
+every 200 optimizer steps and report the loss to TensorBoard. Optional
+`--max_steps` limits projector optimizer steps. Set `NISQA_DATASET_DIR` to
+override the source for both stages. `STAGE1_DATASET_DIR` is a fallback.
 The launcher starts stage two after stage one succeeds and supplies the last
 projector checkpoint from that run. Stage one saves under
 `output/serial-<encoder>-stage1.*/`, and stage two saves under
@@ -155,17 +159,14 @@ To run stage one separately:
 bash scripts/train_mushra_two_stage.sh projector dac
 ```
 
-This prepares manifests under `output/` from the train and validation splits in
-`/data/hwangbo5/matched_ablations/calibrated_llm_sev`. The targets contain
-`artifact` and `estimated_severity`. Only the projector is trainable. Inputs
-are Reference and Processed by default. Set `INCLUDE_RESIDUAL=1` if the next
-stage also uses Residual. Set `NISQA_DATASET_DIR` and `NISQA_AUDIO_ROOT` to
-override the data locations.
+This prepares manifests under `output/` from the selected train and validation
+splits. The default MUSHRA rubric uses Reference and Processed audio and JSON
+targets with integer `severity`, `degradation_type`, and `description`.
+Only the projector is trainable in stage one. With a legacy dataset, set
+`INCLUDE_RESIDUAL=1` if both stages use residual audio.
 
-Pass a stage-one checkpoint to stage two. By default, stage two prepares
-train and validation manifests from the matched calibrated severity data and
-trains on JSON targets with `artifact`, `estimated_severity`, and the original
-caption in `description`. Use the same codec, codec weights, Qwen base model,
+Pass a stage-one checkpoint to stage two. Stage two uses the same rubric and
+target schema by default. Use the same codec, codec weights, Qwen base model,
 and `INCLUDE_RESIDUAL` setting for both stages.
 
 ```bash
