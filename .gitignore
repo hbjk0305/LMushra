@@ -18,3 +18,13 @@ result/**/*_listen/
 *.pptx
 **/*_listen/
 eval/odaq/logs/
+# Model outputs inside per-run eval folders (eval/<suite>/<run>/), and their text summaries
+**/predictions*.jsonl
+eval/*/*/severity_*.jsonl
+eval/*/*/method_*.jsonl
+eval/*/*/*.txt
+# Request files with machine-local audio paths
+eval/odaq/requests.local*.jsonl
+# Rendered images (sources: docs/pipeline.dot, docs/make_results_*)
+docs/*.png
+docs/*.svg
