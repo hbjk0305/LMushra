@@ -1,0 +1,64 @@
+digraph LMushra {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.45, pad=0.3, bgcolor="white",
+         label="LMushra pipeline   (blue = frozen, orange = trainable, grey = data / scripts)", labelloc=b, fontsize=13];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eeeeee", color="#888888"];
+  edge  [color="#555555", fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_data {
+    label="1. Data"; style="rounded,dashed"; color="#999999"; fontsize=13;
+    nisqa  [label="NISQA corpus +\nquality captions\n(MOS single-audio, A/B pairs)"];
+    calib  [label="calibrated_llm captions\n(reference / degraded pairs)"];
+    prep   [label="prepare_nisqa_pretrain.py\nmake_dummy_dataset.py\n(mono, ≤30 s, ~5% hash holdout)"];
+    jsonl  [label="train.jsonl / valid.jsonl\n{messages, audios[]}\n\"Reference: <audio>\\nDegraded: <audio>\""];
+    nisqa -> prep; calib -> prep [style=dashed]; prep -> jsonl;
+  }
+
+  subgraph cluster_model {
+    label="2. Model  (Qwen2-Audio-7B-Instruct via ms-swift + plugins)"; style="rounded"; color="#666666"; fontsize=13;
+    ref  [label="Reference audio", shape=note];
+    deg  [label="Degraded audio", shape=note];
+
+    subgraph cluster_enc {
+      label="Audio encoder (choose one)"; style="rounded,dashed"; color="#4a7ab5";
+      whisper [label="Baseline: Whisper encoder\n16 kHz mel → ~25 tok/s", fillcolor="#cfe0f5", color="#4a7ab5"];
+      dac     [label="DAC 44 kHz / 8 kbps encoder\nhop 512, dim 1024\npre-quantization latents", fillcolor="#cfe0f5", color="#4a7ab5"];
+      encodec [label="EnCodec 24 kHz SEANet encoder\nhop 320, dim 128\npre-quantization latents", fillcolor="#cfe0f5", color="#4a7ab5"];
+    }
+    pool [label="avg_pool1d ×4\n(DAC ≈21.5 tok/s,\nEnCodec ≈18.75 tok/s)", fillcolor="#cfe0f5", color="#4a7ab5"];
+
+    proj_base [label="Original Qwen projector\n(frozen)", fillcolor="#cfe0f5", color="#4a7ab5"];
+    proj_new  [label="New projector\nLayerNorm → Linear → GELU → Linear\n→ 4096-d", fillcolor="#fbd9b0", color="#d9822b"];
+
+    merge [label="masked_scatter audio embeddings\ninto <audio> placeholder tokens\n+ text prompt embeddings"];
+    llm   [label="Qwen2-7B LLM\n+ LoRA (r=32, α=64, all-linear)", fillcolor="#fbd9b0", color="#d9822b"];
+    out   [label="Text: description of\nquality differences", shape=note];
+
+    ref -> {whisper dac encodec}; deg -> {whisper dac encodec};
+    whisper -> proj_base;
+    dac -> pool; encodec -> pool; pool -> proj_new;
+    proj_base -> merge; proj_new -> merge;
+    merge -> llm -> out;
+  }
+
+  jsonl -> ref; jsonl -> deg;
+
+  subgraph cluster_train {
+    label="3. Training"; style="rounded,dashed"; color="#999999"; fontsize=13;
+    st1 [label="Stage A: quality-description SFT\ntrain_calibrated_llm_pretrain.sh\n(baseline | dac | encodec)"];
+    st2 [label="Stage B: reference/degraded SFT\ntrain_*_dummy_100.sh\n--adapters <stage-A ckpt>"];
+    st1 -> st2 [label="LoRA + projector ckpt"];
+  }
+  out -> st1 [label="CE loss on\nassistant text", style=dashed];
+
+  subgraph cluster_eval {
+    label="4. Evaluation"; style="rounded,dashed"; color="#999999"; fontsize=13;
+    odaq  [label="ODAQ requests.jsonl\nref vs processed (LP, PE, SH, TM, UN,\nLP35/LP70 anchors, ref-vs-ref control)"];
+    infer [label="eval/eval-baseline.sh\nswift infer (temp 0)"];
+    ana   [label="eval/odaq/analyze.py\n→ predictions.csv\n(method, severity, keyword matches)"];
+    probe [label="Linear probes on frozen\npre-LLM audio tokens\n(LP / QN / SH / UN class + params)"];
+    odaq -> infer -> ana;
+  }
+  st2 -> infer [label="checkpoint"];
+  st1 -> infer [style=dashed];
+  proj_new -> probe [style=dotted, label="projected tokens"];
+}
