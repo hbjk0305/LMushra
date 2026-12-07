@@ -65,11 +65,13 @@ def load(pred_csv, clap_csv, ratings_csv):
     agg = r.groupby(["item", "process"]).score.agg(mushra="mean", mushra_median="median",
                                                    n_listeners="count").reset_index()
     d = d.merge(agg, on=["item", "process"], how="left", validate="many_to_one")
+    d["response"] = d.response.fillna("")  # an empty generation reads back as NaN
     d["word_severity"] = d.response.map(word_severity)
     d["correct_method"] = [bool(row[row["processing method"]]) if row["processing method"] in METHOD_PATTERNS
                            else not any(row[k] for k in METHOD_PATTERNS) for _, row in d.iterrows()]
     if clap_csv:
         c = pd.read_csv(clap_csv)
+        c["response"] = c.response.fillna("")
         assert len(c) == len(d) and (c.response.values == d.response.values).all(), "CLAP rows do not line up"
         d["clap_text_degraded"] = c.clap_text_degraded.values
         d["clap_text_reference"] = c.clap_text_reference.values

@@ -38,9 +38,15 @@ RATINGS = os.environ.get("ODAQ_RATINGS", "/mnt/data2/hwangbo5/data/ODAQ/ODAQ_lis
 METRICS = {
     "word_severity": ("word_severity", -1),
     "expected_severity": ("expected_severity", -1),  # from severity_probs.py
+    "native_severity": ("native_severity", -1),      # JSON estimated_severity of serial models (0-4)
+    "head_severity": ("head_severity", -1),          # heads_readout.py (projector heads, no LLM)
     "clap_delta": ("clap_delta", -1),        # larger delta = text fits the degraded clip = more change
     "clap_audio_ref_deg": ("clap_audio_ref_deg", +1),
+    "visqol": ("visqol", +1),                # visqol_score.py, MOS-LQO (audio only)
+    "peaq_odg": ("peaq_odg", +1),            # peaq_score.py, PEAQ basic ODG (audio only)
+    "peaq_adv_odg": ("peaq_adv_odg", +1),    # peaq_score.py, PEAQ advanced ODG (audio only)
 }
+AUDIO_ONLY = {"clap_audio_ref_deg", "visqol", "peaq_odg", "peaq_adv_odg"}  # same for every run: report once
 
 
 def rating_matrix(path):
@@ -147,7 +153,7 @@ def main():
         name, path = spec.split("=", 1)
         d = pd.read_csv(path)
         for metric, (col, sign) in METRICS.items():
-            audio_only = metric == "clap_audio_ref_deg"  # same for every run: report once
+            audio_only = metric in AUDIO_ONLY
             if col not in d or (audio_only and any(r["metric"] == metric for r in rows)):
                 continue
             right, ties, missing = score(pr, dict(zip(zip(d.item, d.process), sign * d[col])))

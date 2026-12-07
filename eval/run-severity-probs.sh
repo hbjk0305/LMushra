@@ -17,7 +17,14 @@ if [[ $# -ne 4 ]]; then
 fi
 encoder=$1 checkpoint=$2 requests=$3 out=$4
 case "$encoder" in dac|encodec) ;; *) echo "Unsupported encoder: $encoder" >&2; exit 2 ;; esac
-[[ -d $checkpoint && -f $requests ]] || { echo "Missing checkpoint or requests: $checkpoint $requests" >&2; exit 2; }
+# CHECKPOINT_DIR=none: base LLM, no LoRA adapter (projector-only runs).
+if [[ $checkpoint == none ]]; then
+  [[ -f $requests ]] || { echo "Missing requests: $requests" >&2; exit 2; }
+  adapter_args=()
+else
+  [[ -d $checkpoint && -f $requests ]] || { echo "Missing checkpoint or requests: $checkpoint $requests" >&2; exit 2; }
+  adapter_args=(--adapters "$(realpath -- "$checkpoint")")
+fi
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 export PYTHONPATH="$repo_dir/ms-swift:$repo_dir${PYTHONPATH:+:$PYTHONPATH}"
@@ -27,7 +34,7 @@ mkdir -p -- "$(dirname -- "$out")"
 
 "${SWIFT_PYTHON:-python}" -m swift.cli.main infer \
   --model Qwen/Qwen2-Audio-7B-Instruct \
-  --adapters "$(realpath -- "$checkpoint")" \
+  "${adapter_args[@]}" \
   --use_hf true \
   --infer_backend transformers \
   --val_dataset "$(realpath -- "$requests")" \

@@ -27,7 +27,7 @@ import soundfile as sf  # noqa: E402
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ODAQ Listening</title>
+<title>ODAQ Listening: {title}</title>
 <style>
 :root {{ --bg:#fafaf8; --card:#fff; --fg:#1c1c1c; --muted:#6b6b6b; --line:#e4e2dc;
   --accent:#2f5d8a; --ok:#2e7d4f; --bad:#b0442c; --chip:#efede7; }}
@@ -144,12 +144,22 @@ def serve(directory, port):
     httpd.serve_forever()
 
 
+def page_title(predictions):
+    """Checkpoint name for the page header: the eval directory, plus any variant suffix."""
+    stem = predictions.stem
+    if not stem.startswith("predictions"):
+        return stem
+    suffix = stem[len("predictions"):].lstrip("_")
+    return predictions.resolve().parent.name + (f" · {suffix}" if suffix else "")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("predictions", type=Path, help="Predictions JSONL, or the page DIR with --serve")
     ap.add_argument("--out", type=Path, help="Defaults to PREDICTIONS_listen/")
     ap.add_argument("--serve", action="store_true", help="Serve an existing page directory")
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--title", help="Page title; defaults to the checkpoint directory name")
     args = ap.parse_args()
     if args.serve:
         return serve(args.predictions, args.port)
@@ -220,7 +230,7 @@ def main():
 <div class="meta">{''.join(f'<span>{html.escape(x)}</span>' for x in meta)}</div></article>""")
 
     opts = "".join(f'<option value="{m}">{m}</option>' for m in dict.fromkeys(sorted(methods)))
-    (out / "index.html").write_text(PAGE.format(title=html.escape(args.predictions.stem[:60]),
+    (out / "index.html").write_text(PAGE.format(title=html.escape(args.title or page_title(args.predictions)),
                                                 method_opts=opts, cards="\n".join(cards)))
     print(out / "index.html")
 
