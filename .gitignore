@@ -9,3 +9,12 @@ __pycache__/
 /.agents/
 *.wav
 result/**/*_listen/
+
+# Generated outputs: keep out of commits (already-tracked files stay tracked;
+# force-add a result table on purpose with `git add -f`).
+*.csv
+*.log
+*.m4a
+*.pptx
+**/*_listen/
+eval/odaq/logs/
