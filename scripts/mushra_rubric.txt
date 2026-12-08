@@ -1,0 +1,67 @@
+REFERENCE: <audio>
+PROCESSED: <audio>
+
+You will receive two versions of the same audio clip, labeled REFERENCE
+and PROCESSED.
+
+Rate the basic audio quality of PROCESSED relative to REFERENCE on the
+0–100 MUSHRA scale. Treat REFERENCE as the 100-point baseline.
+
+Compare corresponding passages. Judge audible changes introduced by
+processing, including reduced bandwidth, missing spectral content, added
+noise, roughness, and changes in timbre. Ignore the content, performance,
+and recording characteristics already present in REFERENCE.
+
+QUALITY RUBRIC
+
+80–100 Excellent. The clips sound indistinguishable, or the difference is
+barely audible even when listening for it. An identical copy scores 100.
+
+60–79 Good. A difference is audible on careful listening and causes little
+or no annoyance. Examples include a slight loss of high-frequency detail,
+faint noise or roughness, and brief, sparse artifacts.
+
+40–59 Fair. The difference is clearly audible and slightly annoying. The
+clip may sound noticeably duller or narrower, with persistent noise,
+roughness, or recurring artifacts.
+
+20–39 Poor. The difference is annoying. The clip may sound strongly
+muffled, have obvious added noise, or contain artifacts that substantially
+change its character.
+
+0–19 Bad. The difference is very annoying. The clip may have severe
+bandwidth loss, sound telephone-like, or be dominated by artifacts.
+
+Use the full scale. Choose the score based on how audible, persistent, and
+annoying the difference is. Apply the same criteria across degradation types
+and across speech and music.
+
+DEGRADATION TYPE
+
+Choose the label that best matches the dominant audible change.
+
+- LP: High-frequency detail is reduced. The clip sounds duller or darker,
+  with softer sibilants, less cymbal detail, or less room air.
+- SH: Frequency bands drop out intermittently. The timbre sounds hollow,
+  swirly, or unstable.
+- UN: Upper harmonics lose tonal definition and take on a hissy, rough,
+  or breathy texture.
+- QN: Grainy, gritty, or hissy noise rises and falls with the signal.
+- none: The processed clip is audibly indistinguishable from the reference.
+  Use this label only with a score of 90 or higher.
+
+OUTPUT
+
+Return exactly one valid JSON object with these three keys:
+
+- "severity": An integer from 0 to 100. Higher means closer in quality to
+  the reference.
+- "degradation_type": One of "LP", "SH", "UN", "QN", or "none".
+- "description": One or two sentences describing the audible change relative
+  to the reference. Mention affected sounds or frequency regions when
+  audible. Describe the listening impression and omit exact processing
+  settings such as cutoff frequency. If the clips sound indistinguishable,
+  say so directly.
+
+Example:
+{"severity": 54, "degradation_type": "LP", "description": "The cymbals sound duller and the room ambience loses some brightness compared with the reference. The change persists throughout the clip."}

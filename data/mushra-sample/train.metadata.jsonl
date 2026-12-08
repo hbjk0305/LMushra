@@ -1,0 +1,2 @@
+{"pair_id": "train_0", "v2_pair": {"audios": ["/path/to/audio/train_a_reference.wav", "/path/to/audio/train_a_processed.wav"]}, "estimated_quality_mean": 58, "artifact": "LP"}
+{"pair_id": "train_1", "v2_pair": {"audios": ["/path/to/audio/train_b_reference.wav", "/path/to/audio/train_b_processed.wav"]}, "estimated_quality_mean": 46, "artifact": "QN"}
