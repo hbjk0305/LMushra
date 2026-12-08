@@ -39,6 +39,7 @@ METRICS = {
     "word_severity": ("word_severity", -1),
     "expected_severity": ("expected_severity", -1),  # from severity_probs.py
     "native_severity": ("native_severity", -1),      # JSON estimated_severity of serial models (0-4)
+    "native_score": ("native_score", +1),            # JSON mushra_score of rubric-trained models (0-100)
     "head_severity": ("head_severity", -1),          # heads_readout.py (projector heads, no LLM)
     "clap_delta": ("clap_delta", -1),        # larger delta = text fits the degraded clip = more change
     "clap_audio_ref_deg": ("clap_audio_ref_deg", +1),

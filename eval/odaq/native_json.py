@@ -8,6 +8,8 @@ Two steps, around the usual analyze.py -> clap_score.py -> compare_mushra.py cha
   python eval/odaq/native_json.py merge PREDICTIONS_native_text.jsonl PREDICTIONS_native_text_mushra.csv
       -> adds native_severity (none 0 .. severe 4, blank if unparsed) and native_artifact
          columns, which ranking_accuracy.py reads as the native_severity metric.
+Rubric-JSON runs (degradation_type / description / mushra_score 0-100) work the same way:
+native_artifact = degradation_type and native_score = mushra_score (ranking metric native_score).
 """
 import argparse
 import csv
@@ -35,8 +37,10 @@ def split(src):
             if j is not None:
                 parsed += 1
                 rec["response"] = str(j.get("description") or "").strip() or rec["response"]
-            rec["native_artifact"] = j.get("artifact") if j else None
+            rec["native_artifact"] = (j.get("artifact") or j.get("degradation_type")) if j else None
             rec["native_severity"] = SEVERITY.get(j.get("estimated_severity")) if j else None
+            score = j.get("mushra_score") if j else None
+            rec["native_score"] = score if isinstance(score, (int, float)) else None
             g.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(f"{dst}: valid JSON for {parsed} rows")
 
@@ -50,12 +54,15 @@ def merge(text_jsonl, mushra_csv):
         sev = rec.get("native_severity")
         row["native_severity"] = "" if sev is None else float(sev)
         row["native_artifact"] = rec.get("native_artifact") or ""
-    fields = [k for k in rows[0] if k not in ("native_severity", "native_artifact")] + ["native_severity", "native_artifact"]
+        score = rec.get("native_score")
+        row["native_score"] = "" if score is None else float(score)
+    extra = ("native_severity", "native_artifact", "native_score")
+    fields = [k for k in rows[0] if k not in extra] + list(extra)
     with mushra_csv.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-    print(f"{mushra_csv}: added native_severity and native_artifact")
+    print(f"{mushra_csv}: added native_severity, native_artifact and native_score")
 
 
 if __name__ == "__main__":
