@@ -1,7 +1,8 @@
 __pycache__/
 .pytest_cache/
 .venv/
-/data/
+/data/*
+!/data/mushra-sample/
 /output/
 /models/
 /.aws/
