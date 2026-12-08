@@ -5,16 +5,22 @@
 PRED files are swift infer outputs (`response`, `labels`) in the same row order as META
 (several files are concatenated in the order given). Reports parse rate, type accuracy and
 confusion, score Spearman / MAE (all, continuous-only), identical-pair results, and
-description diversity. Writes per-pair rows to DIR/scored.jsonl and a summary to DIR/summary.json.
+description diversity. Identical pairs use the shared rule in prompt.py (type "none" and
+score >= 80), reported with the false-"none" rate on processed pairs. Writes per-pair rows to DIR/scored.jsonl and a summary to DIR/summary.json.
 """
 import argparse
 import collections
+import importlib.util
 import json
 import re
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import spearmanr
+
+_spec = importlib.util.spec_from_file_location("rubric_prompt", Path(__file__).with_name("prompt.py"))
+rp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(rp)
 
 TYPES = ["LP", "QN", "SH", "UN", "none"]
 
@@ -81,11 +87,14 @@ def main():
                                                     [r["pred_score"] for r in cont if r["artifact"] == t])
                                      for t in TYPES[:4]}
     ident = [r for r in rows if r["gold_type"] == "none"]
-    s["identical"] = {"n": len(ident), "called_none": sum(r["pred_type"] == "none" for r in ident),
-                      "score_ge_80": sum((r["pred_score"] or 0) >= 80 for r in ident),
+    s["identical"] = {"n": len(ident),
+                      "ok": sum(rp.says_identical(r["pred_type"], r["pred_score"]) for r in ident),
+                      "called_none": sum(r["pred_type"] == "none" for r in ident),
+                      f"score_ge_{rp.IDENTICAL_MIN_SCORE}": sum((r["pred_score"] or 0) >= rp.IDENTICAL_MIN_SCORE for r in ident),
                       "mean_score": round(float(np.mean([r["pred_score"] for r in ident if r["pred_score"] is not None] or [np.nan])), 1)}
     nonid = [r for r in rows if r["gold_type"] != "none"]
-    s["false_none"] = sum(r["pred_type"] == "none" for r in nonid)
+    s["false_none"] = sum(r["pred_type"] == "none" for r in nonid)  # processed pairs answered "none", any score
+    s["false_none_n"] = len(nonid)
     s["distinct_descriptions"] = {t: len({r["pred_desc"] for r in ok if r["pred_type"] == t})
                                   for t in TYPES}
     s["pred_type_counts"] = dict(collections.Counter(str(r["pred_type"]) for r in rows))

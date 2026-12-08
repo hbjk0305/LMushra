@@ -20,6 +20,10 @@ RUBRIC_PATH = Path(__file__).with_name(f"{RUBRIC_VERSION}.txt")
 # v1 leaves PE and TM out (plan decision log, 2026-12-01).
 TYPES = ("LP", "SH", "UN", "QN", "none")
 FIELDS = ("degradation_type", "description", "mushra_score")
+# An identical pair is answered correctly when the type is "none" and the score is in the
+# rubric's Excellent band. Report it together with the false-"none" rate on processed pairs,
+# since a model that always answers "none" gets every identical pair right.
+IDENTICAL_MIN_SCORE = 80
 
 AUDIO_HEADER = "Reference audio (original): <audio>\nProcessed audio: <audio>\n"
 
@@ -64,6 +68,14 @@ def make_label(degradation_type: str, description: str, mushra_score: float) -> 
         raise ValueError("empty description")
     obj = {"degradation_type": degradation_type, "description": description, "mushra_score": score}
     return json.dumps(obj, ensure_ascii=False, separators=(", ", ": "))
+
+
+def says_identical(degradation_type, mushra_score) -> bool:
+    """True when an answer counts as 'no difference' (type none and score >= IDENTICAL_MIN_SCORE)."""
+    try:
+        return degradation_type == "none" and float(mushra_score) >= IDENTICAL_MIN_SCORE
+    except (TypeError, ValueError):
+        return False
 
 
 def parse_response(text: str) -> dict | None:

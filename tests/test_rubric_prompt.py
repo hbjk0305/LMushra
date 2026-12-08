@@ -51,3 +51,11 @@ def test_make_label_rejects_bad_input():
         rp.make_label("TM", "x", 50)
     with pytest.raises(ValueError):
         rp.make_label("LP", "x", 120)
+
+
+@pytest.mark.parametrize("dtype,score,expected", [
+    ("none", 100, True), ("none", 80, True), ("none", 80.0, True),
+    ("none", 79, False), ("UN", 100, False), (None, None, False), ("none", None, False), ("none", float("nan"), False),
+])
+def test_says_identical(dtype, score, expected):
+    assert rp.says_identical(dtype, score) is expected
