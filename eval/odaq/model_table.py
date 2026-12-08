@@ -8,7 +8,7 @@ Runs and their directories are listed in RUNS below. Per run the probes come fro
   predictions_mushra.csv            word_severity, clap_delta, correct_method (type named)
   severity_direct_mushra.csv        expected_severity (p(1-5) direct)
   severity_followup_mushra.csv      expected_severity (p(1-5) follow-up)
-  predictions_<native>_text_mushra.csv  native_severity (serial-style JSON) or native_score (rubric JSON)
+  predictions_<native>_text_mushra.csv  native_severity (serial-style JSON) or native_score (rubric or ver2 JSON, 0-100)
 A missing file leaves the cell blank. Each cell is acc_sig [95% item-bootstrap CI].
 """
 import argparse
@@ -31,6 +31,8 @@ RUNS = {
     "Ting-yu caption": "tingyu-abx--caption-only",
     "Ting-yu cap+ABX": "tingyu-abx--caption-abx",
     "Rubric R1 750": "rubric-dac-R1--checkpoint-750",
+    "Serial ver2 DAC": "serial-ver2-dac--stage1-2374--stage2-1017",
+    "Serial ver2 EnCodec": "serial-ver2-encodec--stage1-2374--stage2-1017",
 }
 PROBES = [  # column, file, metric
     ("word_severity", "predictions_mushra.csv", "word_severity"),
@@ -38,6 +40,7 @@ PROBES = [  # column, file, metric
     ("p_direct", "severity_direct_mushra.csv", "expected_severity"),
     ("p_followup", "severity_followup_mushra.csv", "expected_severity"),
     ("native_json", "predictions_native_text_mushra.csv", "native_severity"),
+    ("native_json", "predictions_native_text_mushra.csv", "native_score"),  # ver2 prompt: 0-100 "severity"
     ("native_json", "predictions_rubric_text_mushra.csv", "native_score"),
 ]
 

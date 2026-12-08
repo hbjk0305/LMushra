@@ -10,6 +10,7 @@ Two steps, around the usual analyze.py -> clap_score.py -> compare_mushra.py cha
          columns, which ranking_accuracy.py reads as the native_severity metric.
 Rubric-JSON runs (degradation_type / description / mushra_score 0-100) work the same way:
 native_artifact = degradation_type and native_score = mushra_score (ranking metric native_score).
+The ver2 prompt (text_prompt_ver2.txt) names the same 0-100 quality "severity"; it is read the same way.
 """
 import argparse
 import csv
@@ -40,6 +41,8 @@ def split(src):
             rec["native_artifact"] = (j.get("artifact") or j.get("degradation_type")) if j else None
             rec["native_severity"] = SEVERITY.get(j.get("estimated_severity")) if j else None
             score = j.get("mushra_score") if j else None
+            if score is None and j and isinstance(j.get("severity"), (int, float)):
+                score = j["severity"]  # ver2 prompt: 0-100 quality, higher = closer to the reference
             rec["native_score"] = score if isinstance(score, (int, float)) else None
             g.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(f"{dst}: valid JSON for {parsed} rows")

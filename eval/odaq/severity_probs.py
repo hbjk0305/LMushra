@@ -27,10 +27,10 @@ DIGITS = "12345"
 
 def digit_probs(record):
     content = (record.get("logprobs") or {}).get("content") or []
-    if not content:
-        raise ValueError("no logprobs in record; run with --logprobs true --top_logprobs N")
-    first = content[0]
     probs = dict.fromkeys(DIGITS, 0.0)
+    if not content:  # empty generation (EOS first): no digit mass, scored as missing
+        return probs
+    first = content[0]
     for cand in first.get("top_logprobs") or [first]:
         tok = cand["token"].strip()
         if tok in probs:
@@ -55,6 +55,8 @@ def main():
         if (deg.parent.name, stem) != (item, process):
             raise SystemExit(f"order mismatch: {deg} vs {item}/{process}")
 
+    if not any((r.get("logprobs") or {}).get("content") for r in recs):
+        raise SystemExit("no logprobs in any record; run with --logprobs true --top_logprobs N")
     rows = []
     for rec in recs:
         p = digit_probs(rec)

@@ -49,6 +49,23 @@ def listener_means(path: str) -> pd.DataFrame:
     return r.groupby(["item", "process"]).score.agg(mushra="mean", n_listeners="count").reset_index()
 
 
+def ver2_to_rubric(text: str) -> str:
+    """hwangbo's ver2 prompt (text_prompt_ver2.txt) answers {severity, degradation_type, description},
+    where severity is the same 0-100 quality (higher = closer to the reference). Rename it to
+    mushra_score so the rubric parser scores it; any other text is returned unchanged."""
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        return text
+    try:
+        obj = json.loads(m.group(0))
+    except json.JSONDecodeError:
+        return text
+    if not isinstance(obj, dict) or set(obj) != {"severity", "degradation_type", "description"}:
+        return text
+    obj = {"degradation_type": obj["degradation_type"], "description": obj["description"], "mushra_score": obj["severity"]}
+    return json.dumps(obj, ensure_ascii=False)
+
+
 def lenient_score(text: str):
     """Score field even when strict parsing fails, to tell format errors from missing scores."""
     m = re.search(r'"mushra_score"\s*:\s*(-?\d+(?:\.\d+)?)', text.replace('\\"', '"'))
@@ -65,6 +82,7 @@ def load(pred_path: Path, means: pd.DataFrame) -> pd.DataFrame:
         if ttype is None:
             continue
         resp = rec.get("response") or ""
+        resp = ver2_to_rubric(resp)
         strict = rp.parse_response(resp)
         # Zero-shot models write the JSON with escaped quotes ({\"degradation_type\": ...});
         # score those too, but keep the strict parse rate as the format metric.
@@ -98,6 +116,7 @@ def within_item_accuracy(d: pd.DataFrame, margin: float = 5.0):
 def report(name: str, d: pd.DataFrame) -> dict:
     p = d[d.parsed]
     ident = d[d.true_type == "none"]
+    proc = d[d.true_type != "none"]
     acc, n_pairs = within_item_accuracy(d)
     out = {
         "run": name, "pairs": len(d),
@@ -105,8 +124,10 @@ def report(name: str, d: pd.DataFrame) -> dict:
         "parse_rate_unescaped": d.parsed.mean(),
         "score_found": d.lenient_score.notna().mean(),
         "type_acc": (p.pred_type == p.true_type).mean() if len(p) else np.nan,
-        "identical_ok": ((ident.pred_type == "none") & (ident.pred_score >= 80)).sum(),
+        "identical_ok": sum(rp.says_identical(t, s) for t, s in zip(ident.pred_type, ident.pred_score)),
         "identical_n": len(ident),
+        "false_none": int((proc.pred_type == "none").sum()),  # processed pairs answered "none", any score
+        "false_none_n": len(proc),
         "spearman": spearmanr(p.pred_score, p.mushra).statistic if p.pred_score.nunique() > 1 else np.nan,
         "mae": (p.pred_score - p.mushra).abs().mean(),
         "bias": (p.pred_score - p.mushra).mean(),
