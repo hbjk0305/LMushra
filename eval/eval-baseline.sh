@@ -44,7 +44,7 @@ run_dir=$(dirname -- "$checkpoint")
 training_name=$(basename -- "$(dirname -- "$run_dir")")
 out=$(dirname -- "$requests")/"$training_name--$(basename -- "$run_dir")--$(basename -- "$checkpoint")"
 
-python_bin=${SWIFT_PYTHON:-/home/hwangbo5/miniconda3/envs/swift/bin/python}
+python_bin=${SWIFT_PYTHON:-python}
 export PATH="$(dirname -- "$python_bin"):$PATH"
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
 export PYTHONPATH="$repo_dir/ms-swift:$repo_dir${PYTHONPATH:+:$PYTHONPATH}"

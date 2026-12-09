@@ -8,3 +8,8 @@ __pycache__/
 /.aws/
 /.codex/
 /.agents/
+
+# ODAQ eval outputs
+/eval/odaq/requests.local.jsonl
+/eval/odaq/severity_*.jsonl
+/eval/odaq/*--*--*/
