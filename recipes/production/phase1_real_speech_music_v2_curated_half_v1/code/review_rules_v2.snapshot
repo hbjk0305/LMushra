@@ -1,0 +1,23 @@
+from claim_terms import CODES,QUAL,SIGN
+from language import concerns,clause_edit
+import re
+FORM=re.compile(r'\b(audib\w*|inaudib\w*|hear|heard|listeners?|unmistakable|seconds?|milliseconds?|onset|dropouts?|vocals?|guitar|singer|piano|drums?|clipping|mushra|snr|decibels?|khz|hz|passband edge|waveform snr)\b|\d',re.I)
+def admissible(text):
+ return bool(text and 5<=len(text.split())<=75 and not FORM.search(text) and not concerns(text))
+def supported(row,sig):
+ a=row['a'];f=row['facts'];specific={'LP':{'upper_loss'},'SH':{'band_gaps'},'UN':{'tone_replaced'},'QN':{'noise_added','local_noise_shape'}}[a].copy()
+ if a=='SH' and 'Aggregate top band energy is lower.' in f:specific.add('upper_loss')
+ if a=='UN' and any('lower mean contrast' in s for s in f):specific.add('tone_less')
+ extra={'low_band_preserved'} if any(s.startswith('Aggregate low band energy changes by less') for s in f) else set()
+ claims={sig.get('primary'),sig.get('secondary')}-{'none'}
+ return sig.get('risk')=='none' and bool(claims & specific) and claims<=specific|extra
+def check_batch(stage,rows,texts,model,pack,loads):
+ ans=[('surface-check-v2','reject')]*len(rows)
+ idx=[j for j,t in enumerate(texts) if admissible(t)]
+ items=model(stage+'-read',[(rows[j]['id'],SIGN,dict(caption=texts[j]),'claim',0) for j in idx])
+ ok=[]
+ for j,(rid,value) in zip(idx,items):
+  sig=loads(value) if value else {};ans[j]=(rid,'reject')
+  if supported(rows[j],sig):ok.append((j,rid))
+ return ans,ok
+

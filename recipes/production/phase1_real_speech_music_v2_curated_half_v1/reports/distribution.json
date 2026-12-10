@@ -1,0 +1,54 @@
+{
+  "unique": {
+    "LP": 105786,
+    "QN": 105786,
+    "SH": 105786,
+    "UN": 105786,
+    "none": 25872
+  },
+  "exposures": {
+    "none": 47016,
+    "LP": 105786,
+    "SH": 105786,
+    "UN": 105786,
+    "QN": 105786
+  },
+  "groups": 917,
+  "unique_captions_by_artifact": {
+    "LP": 37343,
+    "SH": 34992,
+    "UN": 15510,
+    "QN": 13544
+  },
+  "random_unique_captions_by_artifact": {
+    "LP": 48953,
+    "SH": 36144,
+    "UN": 67382,
+    "QN": 22240
+  },
+  "sample_grades": {
+    "random/LP/reject": 239,
+    "random/LP/specific": 11,
+    "curated/LP/grounded": 31,
+    "curated/LP/specific": 219,
+    "random/SH/reject": 246,
+    "random/SH/specific": 2,
+    "random/SH/grounded": 2,
+    "curated/SH/grounded": 146,
+    "curated/SH/specific": 104,
+    "random/UN/reject": 249,
+    "random/UN/specific": 1,
+    "curated/UN/specific": 239,
+    "curated/UN/grounded": 11,
+    "random/QN/reject": 250,
+    "curated/QN/grounded": 228,
+    "curated/QN/specific": 22
+  },
+  "selected_actions": {
+    "edit_clause": 135559,
+    "generated1": 204974,
+    "generated2": 74935,
+    "keep": 6870,
+    "recover": 806
+  }
+}

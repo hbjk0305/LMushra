@@ -1,0 +1,8 @@
+# Limitations and team decisions
+
+1. **Validation sources.** The V2 panel has only two MAESTRO parents. Approve a new independently recorded speech and music development set before comparing small model differences. Retain the locked DAPS and team160 evaluations for their original protocols.
+2. **Identity exposure.** Compare the matched 0%, 5%, 10% and 20% pilots with the same optimizer budget. Choose a deployment prior and false-positive cost separately. Experimental identity augmentation is not a prevalence estimate.
+3. **Caption semantics.** Decide whether changed examples with JSON null use a masked severity loss. Independently review a stratified sample of retained and flagged wording. Current automated checks do not estimate human caption accuracy or audibility.
+4. **Controls and ontology.** Keep gain in a diagnostic vocabulary until training consumers distinguish digital change from loss of perceptual quality. Decide whether to adopt technical parameter decoys for training or retain them strictly for analysis.
+5. **Operator transfer.** The single alternative FIR and out-of-grid energy controls carry no calibrated severity. UN/LP had no strict same-reference matches under the 2 dB rule. An expansion would require an explicit budget and design.
+6. **Scope.** Whole-DAPS reservation is conservative. Known corpus groups and file hashes cannot identify every edited alias, shared performer or upstream model exposure. The original mixed licensing and scratch storage/backup conditions carry forward. Stereo preprocessing, annotation with another LLM and human severity calibration are deferred.

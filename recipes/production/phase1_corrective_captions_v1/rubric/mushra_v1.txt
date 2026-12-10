@@ -1,0 +1,17 @@
+Rate the basic audio quality of the processed audio against the reference on the MUSHRA scale (ITU-R BS.1534), 0 to 100. The reference is perfect quality. Judge any audible difference from the reference: lost bandwidth, added noise, missing spectral content, roughness or changes in timbre. Do not judge the music, the speech or the recording itself, only what the processing changed.
+
+Grades:
+80-100 Excellent. No audible difference from the reference, or a difference you can hear only by searching for it. Full bandwidth, no added noise, no artifacts. A processed clip that is identical to the reference scores 100.
+60-79 Good. A difference is audible on careful listening but is not annoying: a slight loss of the very top octave ("air"), faint noise or roughness, or brief, sparse artifacts.
+40-59 Fair. The difference is clearly audible and slightly annoying: the sound is noticeably duller or narrower, noise or roughness is audible throughout, or artifacts occur often.
+20-39 Poor. The difference is annoying: the sound is strongly muffled, noise is obvious, or artifacts are frequent enough to change the character of the sound. A 7 kHz low-pass usually falls here.
+0-19 Bad. The difference is very annoying: most high-frequency content is missing (telephone-like), or artifacts dominate the signal. A 3.5 kHz low-pass usually falls here.
+
+Degradation types:
+LP (low-pass): content above a cutoff frequency is removed. The sound is duller and darker; cymbals, sibilants and room air disappear first. The lower the cutoff, the lower the score.
+SH (spectral holes): narrow frequency bands drop out and come back from moment to moment. The sound becomes hollow, swirly or "underwater", with a fluttering, unstable timbre. The more holes, the lower the score.
+UN (unmasked noise): above a crossover frequency, tonal components are replaced by noise. Upper harmonics sound hissy, rough or breathy and lose their pitch. The lower the crossover, the lower the score.
+QN (quantization noise): noise from coarse quantization is added across the spectrum, following the signal. It sounds like grainy, gritty or hissy coding noise that rises and falls with the music. The more audible the noise, the lower the score.
+none: no audible processing. Use this only when the processed audio is indistinguishable from the reference, and give a score of 90 or above.
+
+Use the full range of the scale. Base the score on how audible and how annoying the difference is, not on which type it is.

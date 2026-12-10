@@ -1,0 +1,17 @@
+{
+  "deployment_prior": "unknown",
+  "full_epoch": "python scripts/sample.py --exposures N --output custom",
+  "identity_exposure": [
+    0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "remaining": [
+    "equal_artifacts",
+    "proportional_to_eligible_artifact_supply"
+  ],
+  "replacement": "Each class exhausts all eligible unique pairs before another pass. Within a pass cycle source groups, interleave corpora and rotate nonempty domain/operator/level/20-point proxy strata.",
+  "seed": 20261128,
+  "version": "v2.1"
+}

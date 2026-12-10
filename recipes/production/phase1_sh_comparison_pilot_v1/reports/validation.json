@@ -1,0 +1,107 @@
+{
+  "train.baseline": {
+    "n": 2000,
+    "classes": {
+      "QN": 450,
+      "LP": 450,
+      "UN": 450,
+      "SH": 450,
+      "none": 200
+    },
+    "conditions": {
+      "curated_main_replay": 1678,
+      "sh_only": 156,
+      "lp_only": 40,
+      "identity": 126
+    },
+    "refs": 849,
+    "groups": 347,
+    "parent_reused": 1678
+  },
+  "train.lower_start": {
+    "n": 2000,
+    "classes": {
+      "QN": 450,
+      "LP": 450,
+      "UN": 450,
+      "SH": 450,
+      "none": 200
+    },
+    "conditions": {
+      "curated_main_replay": 1678,
+      "sh_only": 156,
+      "lp_only": 40,
+      "identity": 126
+    },
+    "refs": 849,
+    "groups": 347,
+    "parent_reused": 1678
+  },
+  "train.lp_background": {
+    "n": 2000,
+    "classes": {
+      "QN": 450,
+      "LP": 450,
+      "UN": 450,
+      "SH": 450,
+      "none": 200
+    },
+    "conditions": {
+      "curated_main_replay": 1678,
+      "sh_shared_lp": 78,
+      "sh_only": 78,
+      "lp_only": 40,
+      "identity": 126
+    },
+    "refs": 849,
+    "groups": 347,
+    "parent_reused": 1678
+  },
+  "train.combined": {
+    "n": 2000,
+    "classes": {
+      "QN": 450,
+      "LP": 450,
+      "UN": 450,
+      "SH": 450,
+      "none": 200
+    },
+    "conditions": {
+      "curated_main_replay": 1678,
+      "sh_shared_lp": 78,
+      "sh_only": 78,
+      "lp_only": 40,
+      "identity": 126
+    },
+    "refs": 849,
+    "groups": 347,
+    "parent_reused": 1678
+  },
+  "valid": {
+    "n": 514,
+    "classes": {
+      "SH": 369,
+      "LP": 40,
+      "UN": 21,
+      "none": 63,
+      "QN": 21
+    },
+    "conditions": {
+      "sh_shared_lp": 246,
+      "lp_only": 22,
+      "mixed_dev_operator_control": 60,
+      "identity": 63,
+      "sh_only": 123
+    },
+    "refs": 72,
+    "groups": 33,
+    "parent_reused": 0
+  },
+  "new_wavs": 882,
+  "new_wave_bytes": 1555918560,
+  "new_wavs_used_singlelabel": 844,
+  "mixed_diagnostic": 246,
+  "distinct_scored_pairs": 2707,
+  "cross_class_exact_caption_duplicates": 0,
+  "full_dev_source_overlap": 0
+}

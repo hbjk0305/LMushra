@@ -1,0 +1,7 @@
+{
+  "model": "Qwen/Qwen3-32B",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "inference_requests": 1054719,
+  "measured_inference_gpu_hours": 8.3668714017421,
+  "basis": "Measured request service time times GPU count. NNN used one H100; outstanding final baseline/selected comparison queries used two KNN L40S GPUs, the same pinned model weights and prompts. Includes earlier qualification attempts and excludes idle time and initialization. No tariff available."
+}
