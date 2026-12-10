@@ -1,0 +1,52 @@
+{
+  "training_pairs": 2100,
+  "source_groups": 374,
+  "counts": {
+    "main": {
+      "SH": 450,
+      "QN": 450,
+      "UN": 450,
+      "LP": 450,
+      "none": 200
+    },
+    "supplement": {
+      "UN": 20,
+      "LP": 20,
+      "SH": 40,
+      "QN": 20
+    }
+  },
+  "main_supplement_reference_overlap": 0,
+  "development_source_group_overlap": 0,
+  "development_parent_hash_overlap": 0,
+  "development_reference_overlap": 0,
+  "categories": {
+    "main/SH/Poor": 165,
+    "main/QN/Good": 107,
+    "main/UN/Fair": 189,
+    "main/LP/Fair": 154,
+    "main/QN/Excellent": 88,
+    "main/SH/Fair": 137,
+    "main/LP/Good": 117,
+    "main/QN/Poor": 148,
+    "main/SH/Good": 148,
+    "main/QN/Fair": 107,
+    "main/LP/Poor": 134,
+    "main/UN/Good": 146,
+    "main/none/Excellent": 200,
+    "main/UN/Excellent": 115,
+    "main/LP/Excellent": 45,
+    "supplement/UN/Bad": 20,
+    "supplement/LP/Bad": 20,
+    "supplement/SH/Excellent": 20,
+    "supplement/SH/Bad": 20,
+    "supplement/QN/Bad": 20
+  },
+  "files": {
+    "main.metadata.jsonl": "3d95056d4a6049c58c9ec7a49a9c1df486acc6ca17fc25ba396893a808568578",
+    "main.rubric.jsonl": "1282f654f9c96e4451024742a471581a42150280b90dc712f92f98994ff554e1",
+    "supplement.metadata.jsonl": "4821430e2758ff7d402f9740fd5c754e502d4549d4c47c7b140acc5445011f90",
+    "supplement.rubric.jsonl": "af18bfcddf1bfac66b3d459378c1b37ee95584353db5c70e3348ff10662abe02"
+  },
+  "loader_fixture_count": 40
+}

@@ -1,0 +1,601 @@
+{
+  "actions": {
+    "LP/edit_clause": {
+      "rubric_flag": 0,
+      "upper_loss_without_gaps": 42154
+    },
+    "LP/generated1": {
+      "rubric_flag": 0,
+      "upper_loss_without_gaps": 38825
+    },
+    "LP/generated2": {
+      "rubric_flag": 0,
+      "upper_loss_without_gaps": 10359
+    },
+    "LP/keep": {
+      "rubric_flag": 0,
+      "upper_loss_without_gaps": 5492
+    },
+    "LP/recover": {
+      "rubric_flag": 0,
+      "upper_loss_without_gaps": 580
+    },
+    "SH/edit_clause": {
+      "band_gaps": 13707,
+      "rubric_flag": 38458,
+      "upper_loss_without_gaps": 35505
+    },
+    "SH/generated1": {
+      "band_gaps": 29206,
+      "rubric_flag": 1109,
+      "upper_loss_without_gaps": 158
+    },
+    "SH/generated2": {
+      "band_gaps": 17687,
+      "rubric_flag": 40,
+      "upper_loss_without_gaps": 8
+    },
+    "SH/keep": {
+      "band_gaps": 365,
+      "rubric_flag": 472,
+      "upper_loss_without_gaps": 406
+    },
+    "SH/recover": {
+      "band_gaps": 58,
+      "rubric_flag": 98,
+      "upper_loss_without_gaps": 79
+    }
+  },
+  "claims": {
+    "LP": {
+      "upper_loss_without_gaps": 97410
+    },
+    "SH": {
+      "band_gaps": 61023,
+      "upper_loss_without_gaps": 36156
+    }
+  },
+  "corpus_by_claim": {
+    "LP/AISHELL-3": {
+      "upper_loss_without_gaps": 157
+    },
+    "LP/EARS": {
+      "upper_loss_without_gaps": 44924
+    },
+    "LP/GuitarSet": {
+      "upper_loss_without_gaps": 3092
+    },
+    "LP/HiFiTTS-clean": {
+      "upper_loss_without_gaps": 11865
+    },
+    "LP/MAESTRO-v3": {
+      "upper_loss_without_gaps": 36392
+    },
+    "LP/VCTK-0.92": {
+      "upper_loss_without_gaps": 585
+    },
+    "LP/VocalSet-ordinary": {
+      "upper_loss_without_gaps": 395
+    },
+    "SH/AISHELL-3": {
+      "band_gaps": 90,
+      "upper_loss_without_gaps": 58
+    },
+    "SH/EARS": {
+      "band_gaps": 28534,
+      "upper_loss_without_gaps": 16453
+    },
+    "SH/GuitarSet": {
+      "band_gaps": 1995,
+      "upper_loss_without_gaps": 1112
+    },
+    "SH/HiFiTTS-clean": {
+      "band_gaps": 7373,
+      "upper_loss_without_gaps": 4258
+    },
+    "SH/MAESTRO-v3": {
+      "band_gaps": 22454,
+      "upper_loss_without_gaps": 13896
+    },
+    "SH/VCTK-0.92": {
+      "band_gaps": 354,
+      "upper_loss_without_gaps": 227
+    },
+    "SH/VocalSet-ordinary": {
+      "band_gaps": 223,
+      "upper_loss_without_gaps": 152
+    }
+  },
+  "exposure_weighted": {
+    "LP": {
+      "hf_only_rule": 0,
+      "upper_loss_without_gaps": 97695
+    },
+    "SH": {
+      "band_gaps": 61342,
+      "hf_only_rule": 40395,
+      "upper_loss_without_gaps": 36353
+    }
+  },
+  "near_examples": [
+    {
+      "LP": [
+        "0443dbef504f416892c48176",
+        "The processed audio has a reduced high-frequency content compared to the reference, which may result in a muffled or less bright perceptual impression."
+      ],
+      "SH": [
+        "d6aeccb399fad4d78823673e",
+        "The processed audio shows a reduction in higher frequency content compared to the reference, which may result in a muffled or less bright perceptual impression."
+      ],
+      "cosine": 0.9380639791488647
+    },
+    {
+      "LP": [
+        "070bf2640bd8e0b74059f088",
+        "The processed audio shows a reduction in clarity and brightness compared to the reference, likely due to the removal of high-frequency content."
+      ],
+      "SH": [
+        "48453c6810f28d8086e9d339",
+        "The processed audio has a reduction in clarity and brightness compared to the reference, likely due to the removal of high-frequency content."
+      ],
+      "cosine": 0.9782060980796814
+    },
+    {
+      "LP": [
+        "d34b5b8bbf94b0835b19d3c4",
+        "The processed audio exhibits a reduction in high-frequency clarity compared to the reference, with a but limited effect on the upper spectral content."
+      ],
+      "SH": [
+        "aad955a965630027bcdbf787",
+        "The processed audio shows a reduction in high-frequency clarity compared to the reference, with a but limited effect on the upper spectral range."
+      ],
+      "cosine": 0.9202646613121033
+    },
+    {
+      "LP": [
+        "dccdebd1f59418ef2a771737",
+        "The processed audio exhibits a reduction in high-frequency content compared to the reference, which may result in a less vivid or detailed sound."
+      ],
+      "SH": [
+        "3118229003534d8f5ff8908b",
+        "The processed audio shows a reduction in high-frequency content compared to the reference, which may result in a less vivid or detailed sound character."
+      ],
+      "cosine": 0.931799054145813
+    },
+    {
+      "LP": [
+        "0b00c5ce9973b41820161a0b",
+        "The processed audio has a reduced high-frequency content compared to the reference, with a perceptually minor effect on overall clarity."
+      ],
+      "SH": [
+        "4bef1bb8ae63a4595edb94a5",
+        "The processed audio shows a reduction in high-frequency content compared to the reference, with a perceptually minor effect on overall clarity."
+      ],
+      "cosine": 0.9559526443481445
+    },
+    {
+      "LP": [
+        "9c3edfce84a9e13c9cd33d10",
+        "The processed audio has a reduced brightness compared to the reference, with a significant portion of high-frequency content affected."
+      ],
+      "SH": [
+        "8e8c3c63201eb5cc28fae771",
+        "The processed audio shows a reduction in clarity and brightness compared to the reference, with a significant portion of high-frequency content affected."
+      ],
+      "cosine": 0.9007443189620972
+    },
+    {
+      "LP": [
+        "2e764aaf8f4109d847bad386",
+        "The processed audio shows a reduction in brightness compared to the reference, with less prominence in the higher frequency range."
+      ],
+      "SH": [
+        "197753aace12f4f455d160f2",
+        "The processed audio shows a reduction in brightness compared to the reference, with less prominence in the higher frequency ranges."
+      ],
+      "cosine": 0.9113577604293823
+    },
+    {
+      "LP": [
+        "2e64d9328e37b6fa12e089e9",
+        "The processed audio has a reduced clarity and brightness compared to the reference, with a more subdued high-frequency presence."
+      ],
+      "SH": [
+        "6ca9755c40ec0c2a36e5c1e7",
+        "The processed audio has a reduction in clarity and brightness compared to the reference, with a more subdued high-frequency presence."
+      ],
+      "cosine": 0.9276995062828064
+    }
+  ],
+  "nearest": {
+    "LP": {
+      "count": {
+        "ge_0.8": 351,
+        "ge_0.9": 224,
+        "ge_0.95": 195,
+        "identical_normalized": 151,
+        "nonidentical_ge_0.8": 200,
+        "nonidentical_ge_0.9": 73,
+        "nonidentical_ge_0.95": 44
+      },
+      "percentiles": {
+        "10": 0.32082357406616213,
+        "50": 0.49720245599746704,
+        "90": 0.9435027182102202
+      },
+      "queries": 2048,
+      "score_percentiles_by_claim": {
+        "upper_loss_without_gaps": {
+          "10": 0.32082357406616213,
+          "50": 0.49720245599746704,
+          "90": 0.9435027182102202
+        }
+      }
+    },
+    "SH": {
+      "count": {
+        "ge_0.8": 363,
+        "ge_0.9": 273,
+        "ge_0.95": 232,
+        "identical_normalized": 180,
+        "nonidentical_ge_0.8": 183,
+        "nonidentical_ge_0.9": 93,
+        "nonidentical_ge_0.95": 52
+      },
+      "percentiles": {
+        "10": 0.12063975632190704,
+        "50": 0.36617304384708405,
+        "90": 0.9850193262100219
+      },
+      "queries": 2048,
+      "score_percentiles_by_claim": {
+        "band_gaps": {
+          "10": 0.12063975632190704,
+          "50": 0.17654477059841156,
+          "90": 0.5089128017425537
+        },
+        "upper_loss_without_gaps": {
+          "10": 0.44091148376464845,
+          "50": 0.7498060464859009,
+          "90": 1.0
+        }
+      }
+    }
+  },
+  "nominal_level_by_claim": {
+    "LP/Q1": {
+      "upper_loss_without_gaps": 9755
+    },
+    "LP/Q2": {
+      "upper_loss_without_gaps": 9744
+    },
+    "LP/Q3": {
+      "upper_loss_without_gaps": 9736
+    },
+    "LP/Q4": {
+      "upper_loss_without_gaps": 9737
+    },
+    "LP/Q5": {
+      "upper_loss_without_gaps": 9762
+    },
+    "LP/continuous": {
+      "upper_loss_without_gaps": 48676
+    },
+    "SH/Q1": {
+      "band_gaps": 6036,
+      "upper_loss_without_gaps": 3697
+    },
+    "SH/Q2": {
+      "band_gaps": 6337,
+      "upper_loss_without_gaps": 3385
+    },
+    "SH/Q3": {
+      "band_gaps": 5940,
+      "upper_loss_without_gaps": 3792
+    },
+    "SH/Q4": {
+      "band_gaps": 5735,
+      "upper_loss_without_gaps": 3967
+    },
+    "SH/Q5": {
+      "band_gaps": 6097,
+      "upper_loss_without_gaps": 3606
+    },
+    "SH/continuous": {
+      "band_gaps": 30878,
+      "upper_loss_without_gaps": 17709
+    }
+  },
+  "overlap": {
+    "exact": {
+      "LP_distinct": 34959,
+      "LP_rows": 7249,
+      "LP_rows_total": 97410,
+      "SH_distinct": 32499,
+      "SH_rows": 8100,
+      "SH_rows_total": 97179,
+      "minimum_text_only_artifact_errors": 2851,
+      "shared_strings": 776
+    },
+    "normalized": {
+      "LP_distinct": 34810,
+      "LP_rows": 7250,
+      "LP_rows_total": 97410,
+      "SH_distinct": 32262,
+      "SH_rows": 8177,
+      "SH_rows_total": 97179,
+      "minimum_text_only_artifact_errors": 2852,
+      "shared_strings": 777
+    },
+    "original_v1_normalized": {
+      "LP_distinct": 82804,
+      "LP_rows": 2797,
+      "LP_rows_total": 97372,
+      "SH_distinct": 79027,
+      "SH_rows": 3645,
+      "SH_rows_total": 97158,
+      "minimum_text_only_artifact_errors": 1391,
+      "shared_strings": 765
+    },
+    "parent_v2_normalized": {
+      "LP_distinct": 45442,
+      "LP_rows": 1443,
+      "LP_rows_total": 97410,
+      "SH_distinct": 33468,
+      "SH_rows": 1780,
+      "SH_rows_total": 97179,
+      "minimum_text_only_artifact_errors": 639,
+      "shared_strings": 424
+    }
+  },
+  "quality_bin_by_claim": {
+    "LP/1": {
+      "upper_loss_without_gaps": 20913
+    },
+    "LP/2": {
+      "upper_loss_without_gaps": 22698
+    },
+    "LP/3": {
+      "upper_loss_without_gaps": 22699
+    },
+    "LP/4": {
+      "upper_loss_without_gaps": 31100
+    },
+    "SH/1": {
+      "band_gaps": 21359,
+      "upper_loss_without_gaps": 11508
+    },
+    "SH/2": {
+      "band_gaps": 17418,
+      "upper_loss_without_gaps": 10457
+    },
+    "SH/3": {
+      "band_gaps": 22246,
+      "upper_loss_without_gaps": 14191
+    }
+  },
+  "receipt_examples": {
+    "LP/upper_loss_without_gaps/False": {
+      "action": "edit_clause",
+      "mask_fraction": null,
+      "pair_id": "d93f33668c7eee65897d9e3a",
+      "selected_change_db": null,
+      "text": "The processed audio exhibits a reduction in high-frequency content compared to the reference, with some spectral energy in the upper range being significantly attenuated.",
+      "top_change_db": -55.98798808480265
+    },
+    "SH/band_gaps/False": {
+      "action": "generated2",
+      "mask_fraction": 0.19954920676134613,
+      "pair_id": "ac67d99d38895ec440efd271",
+      "selected_change_db": -10.278348223020544,
+      "text": "Selected upper bands are removed, leaving gaps among the retained frequencies, with the selected regions showing lower energy even after reconstruction.",
+      "top_change_db": -0.7781610860715431
+    },
+    "SH/band_gaps/True": {
+      "action": "edit_clause",
+      "mask_fraction": 0.29739233237162266,
+      "pair_id": "bb8111b4fce00730ebac8df0",
+      "selected_change_db": -10.010896870982746,
+      "text": "The processed audio shows a reduction in high-frequency content and a more decrease in the upper-mid frequency range compared to the reference.",
+      "top_change_db": -1.942820903454844
+    },
+    "SH/upper_loss_without_gaps/False": {
+      "action": "edit_clause",
+      "mask_fraction": 0.3006420765215998,
+      "pair_id": "bb03110c2f0ac85d2fff84de",
+      "selected_change_db": -13.014844976642275,
+      "text": "The processed audio shows a reduction in clarity and a thinning in the upper spectral range compared to the reference.",
+      "top_change_db": -2.011282161467765
+    },
+    "SH/upper_loss_without_gaps/True": {
+      "action": "edit_clause",
+      "mask_fraction": 0.0959731070896352,
+      "pair_id": "c81173a96bb7026e187fb981",
+      "selected_change_db": -10.683297746824728,
+      "text": "The processed audio shows a reduction in clarity and a thinning of high-frequency content compared to the reference, with most of the audio affected by the processing.",
+      "top_change_db": -0.6835872945934485
+    }
+  },
+  "rubric_commit": "459e13925a51f8c91691e370d1aecf6ed07e1d71",
+  "rule_counts": {
+    "LP/upper_loss_without_gaps": {
+      "grammar_screen": 9775,
+      "hf_only_rule": 0,
+      "top_energy_below_-0.1_db": 96330
+    },
+    "SH/band_gaps": {
+      "grammar_screen": 3373,
+      "hf_only_rule": 7153,
+      "top_energy_below_-0.1_db": 61005
+    },
+    "SH/upper_loss_without_gaps": {
+      "grammar_screen": 7713,
+      "hf_only_rule": 33024,
+      "top_energy_below_-0.1_db": 36156
+    }
+  },
+  "shared_examples": [
+    {
+      "LP": {
+        "caption": "The processed audio shows a reduction in high-frequency content compared to the reference.",
+        "id": "001fc7eb00edf4078f9188b5",
+        "rows": 403
+      },
+      "SH": {
+        "caption": "The processed audio shows a reduction in high-frequency content compared to the reference.",
+        "id": "00339714580363d2ff6a1ac6",
+        "rows": 391
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio shows a reduction in high-frequency content compared to the reference, with a more effect in the upper spectral range.",
+        "id": "01cf9114b11ec684a5543a4a",
+        "rows": 194
+      },
+      "SH": {
+        "caption": "The processed audio shows a reduction in high-frequency content compared to the reference, with a more effect in the upper spectral range.",
+        "id": "0007662e7f7902d682bf9bf1",
+        "rows": 228
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio shows a reduction in high-frequency content compared to the reference, with a more effect in the upper range.",
+        "id": "00f25136424b70c432a471f2",
+        "rows": 150
+      },
+      "SH": {
+        "caption": "The processed audio shows a reduction in high-frequency content compared to the reference, with a more effect in the upper range.",
+        "id": "011466465b1fdbd5150916ee",
+        "rows": 158
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio exhibits a reduction in high-frequency content compared to the reference, with a more effect in the upper spectral range.",
+        "id": "00bd90168aaf730d7babf498",
+        "rows": 262
+      },
+      "SH": {
+        "caption": "The processed audio exhibits a reduction in high-frequency content compared to the reference, with a more effect in the upper spectral range.",
+        "id": "00405bc1a04e85ec19a94133",
+        "rows": 98
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio exhibits a reduction in high-frequency content compared to the reference.",
+        "id": "008a635186b3138d5822e379",
+        "rows": 648
+      },
+      "SH": {
+        "caption": "The processed audio exhibits a reduction in high-frequency content compared to the reference.",
+        "id": "00a51304de315c5c81777251",
+        "rows": 85
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio has a reduced clarity in higher frequencies compared to the reference.",
+        "id": "001e21a182a0f106d703b830",
+        "rows": 245
+      },
+      "SH": {
+        "caption": "The processed audio has a reduced clarity in higher frequencies compared to the reference.",
+        "id": "043bb04fd9037e05246b15d5",
+        "rows": 82
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio has a reduced clarity in the higher frequency range compared to the reference.",
+        "id": "023177e42a9cf6da627376c8",
+        "rows": 70
+      },
+      "SH": {
+        "caption": "The processed audio has a reduced clarity in the higher frequency range compared to the reference.",
+        "id": "007959bcda37d30e4e4b6d80",
+        "rows": 62
+      }
+    },
+    {
+      "LP": {
+        "caption": "The processed audio shows a reduction in high-frequency energy compared to the reference.",
+        "id": "00cc385b4b957797d2d0515c",
+        "rows": 48
+      },
+      "SH": {
+        "caption": "The processed audio shows a reduction in high-frequency energy compared to the reference.",
+        "id": "04fe598033896d9da93f5d50",
+        "rows": 57
+      }
+    }
+  ],
+  "signals_by_claim": {
+    "LP/upper_loss_without_gaps/displayed_score": {
+      "10": 22.77777777777777,
+      "50": 65.89682539682539,
+      "90": 97.94841269841267
+    },
+    "LP/upper_loss_without_gaps/top_change_db": {
+      "10": -49.006626184414735,
+      "50": -6.441982581457813,
+      "90": -0.6195390738918521
+    },
+    "SH/band_gaps/displayed_score": {
+      "10": 25.299826057774276,
+      "50": 51.60714285714285,
+      "90": 78.77308348319396
+    },
+    "SH/band_gaps/eligible_mask_fraction": {
+      "10": 0.10542153449245019,
+      "50": 0.3010370730481164,
+      "90": 0.6902694124910056
+    },
+    "SH/band_gaps/reference_energy_in_selected_cells": {
+      "10": 1.113205511615436e-05,
+      "50": 0.0015085836545099252,
+      "90": 0.011856536365985023
+    },
+    "SH/band_gaps/selected_change_db": {
+      "10": -15.298389441789663,
+      "50": -12.455027377921821,
+      "90": -10.668875938129649
+    },
+    "SH/band_gaps/top_change_db": {
+      "10": -4.711983549774677,
+      "50": -1.6788317384745635,
+      "90": -0.5359974114560351
+    },
+    "SH/upper_loss_without_gaps/displayed_score": {
+      "10": 25.20634920634921,
+      "50": 51.60714285714285,
+      "90": 78.75444795120266
+    },
+    "SH/upper_loss_without_gaps/eligible_mask_fraction": {
+      "10": 0.10511534312906304,
+      "50": 0.29710091885031154,
+      "90": 0.6914434913273402
+    },
+    "SH/upper_loss_without_gaps/reference_energy_in_selected_cells": {
+      "10": 8.545566990630208e-06,
+      "50": 0.001342558168272646,
+      "90": 0.011670111501861383
+    },
+    "SH/upper_loss_without_gaps/selected_change_db": {
+      "10": -15.285564130836324,
+      "50": -12.342085079906177,
+      "90": -10.547239933458815
+    },
+    "SH/upper_loss_without_gaps/top_change_db": {
+      "10": -4.714294770786931,
+      "50": -1.5790445845022376,
+      "90": -0.5253274216804834
+    }
+  },
+  "unique_pairs": {
+    "LP": 97410,
+    "SH": 97179
+  }
+}

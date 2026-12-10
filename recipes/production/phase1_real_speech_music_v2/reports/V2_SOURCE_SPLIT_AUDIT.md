@@ -1,0 +1,10 @@
+# Source partitions
+
+| Partition | V1 references | V1 parent recordings | V1 groups | Eligible references | Eligible parents | Eligible groups |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 28,456 | 12,610 | 1,043 | 25,872 | 12,381 | 917 |
+| Validation | 1,058 | 398 | 54 | 20 | 2 | 2 |
+
+The original splits remain intact in the base index. The training denylist uses the historical diagnostic groups, Stage 1/2 formal development sources, AISHELL development controls, known parent/reference digests, and wider aliases from the audited research grouping function. DAPS and ODAQ are reserved in full. Train groups sharing a validation work, catalog/opus, book or identified song alias are excluded. The formal development MAESTRO year is reserved. Year alone outside that reservation and a shared performance chart are recorded as session/content indicators. Observed cross-split context counts were {'catalog': 11, 'event_year': 10, 'opus': 5, 'work': 7}. Neither parent hashes nor declared groups cross the eligible partitions. Source decisions, including key lists and exclusion reasons, are available per reference in `manifests/source_eligibility.jsonl`.
+
+**Validation independence is limited.** All 54 V1 validation groups were used in historical diagnostics. Rejecting all such groups yields zero V1 validation references. The published validation panel instead requires previously unused parents and excerpts, excludes formal development groups and their wider keys, and maintains complete source-group separation from V2 training. The remaining 20 clips come from two MAESTRO parent recordings in two historically exposed composition groups. No V1 validation speech qualifies. Validation trials reuse this small pool. They cannot establish broad source generalization, and there is no fully historical-group-unseen validation claim. Historical validation-based checkpoint selection, unknown aliases/edited derivatives and pretraining exposure remain limitations. A future independent recording panel is a separate team decision.
