@@ -1,0 +1,315 @@
+{
+  "schema": "lmushra.table2-corpus-statistics.v1",
+  "corpus_display_names": {
+    "AISHELL-3": "AISHELL-3",
+    "EARS": "EARS",
+    "HiFiTTS-clean": "HiFiTTS-clean",
+    "VCTK-0.92": "VCTK 0.92",
+    "GuitarSet": "GuitarSet",
+    "MAESTRO-v3": "MAESTRO v3",
+    "VocalSet-ordinary": "VocalSet (ordinary)"
+  },
+  "definitions": {
+    "original_reference": "Distinct metadata.audio.reference.sha256 of the saved reference WAV across both accepted splits. Checked against reference path stem. No audio decoding or rehashing.",
+    "original_pair": "Distinct sample_id of accepted LP/SH/UN/QN pairs across both metadata manifests. Paths verified from metadata. No shard enumeration.",
+    "curated": "Final full V2 mixed_dev_v1. Unique train and validation count pair IDs including deliberate identities. Balanced train counts sampled rows including repetitions; ID sidecar joined back to exact unique caption row bytes."
+  },
+  "original": {
+    "directory": "/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v1/manifests/checkpoint_1000000",
+    "files": {
+      "train.metadata.jsonl": {
+        "rows": 964965,
+        "bytes": 10688805645,
+        "sha256": "e7cdbf746b7fd900b2bfdad7973de0c390183adc4df7eb1c4d0f8db497a3fe4f"
+      },
+      "valid.metadata.jsonl": {
+        "rows": 35035,
+        "bytes": 386500296,
+        "sha256": "116bab1d44759e34c7eeb272a48647f4a9bec8efd86ead70e4d491145be8f382"
+      },
+      "validation.json": {
+        "bytes": 237,
+        "sha256": "573bb4d38c1ca83e7686455ef37dcbae845bb2448dfeffed74b032ddbfac1e07"
+      }
+    },
+    "counts": {
+      "AISHELL-3": {
+        "reference_clips": 47,
+        "degraded_pairs": 1859,
+        "train_refs": 46,
+        "valid_refs": 1,
+        "train_pairs": 1820,
+        "valid_pairs": 39,
+        "references_in_both_splits": 0
+      },
+      "EARS": {
+        "reference_clips": 14072,
+        "degraded_pairs": 417495,
+        "train_refs": 13524,
+        "valid_refs": 548,
+        "train_pairs": 401246,
+        "valid_pairs": 16249,
+        "references_in_both_splits": 0
+      },
+      "HiFiTTS-clean": {
+        "reference_clips": 2630,
+        "degraded_pairs": 105200,
+        "train_refs": 2630,
+        "valid_refs": 0,
+        "train_pairs": 105200,
+        "valid_pairs": 0,
+        "references_in_both_splits": 0
+      },
+      "VCTK-0.92": {
+        "reference_clips": 140,
+        "degraded_pairs": 5247,
+        "train_refs": 137,
+        "valid_refs": 3,
+        "train_pairs": 5142,
+        "valid_pairs": 105,
+        "references_in_both_splits": 0
+      },
+      "GuitarSet": {
+        "reference_clips": 912,
+        "degraded_pairs": 36472,
+        "train_refs": 912,
+        "valid_refs": 0,
+        "train_pairs": 36472,
+        "valid_pairs": 0,
+        "references_in_both_splits": 0
+      },
+      "MAESTRO-v3": {
+        "reference_clips": 11485,
+        "degraded_pairs": 424608,
+        "train_refs": 10979,
+        "valid_refs": 506,
+        "train_pairs": 405966,
+        "valid_pairs": 18642,
+        "references_in_both_splits": 0
+      },
+      "VocalSet-ordinary": {
+        "reference_clips": 228,
+        "degraded_pairs": 9119,
+        "train_refs": 228,
+        "valid_refs": 0,
+        "train_pairs": 9119,
+        "valid_pairs": 0,
+        "references_in_both_splits": 0
+      },
+      "Total": {
+        "reference_clips": 29514,
+        "degraded_pairs": 1000000,
+        "train_refs": 28456,
+        "valid_refs": 1058,
+        "train_pairs": 964965,
+        "valid_pairs": 35035,
+        "references_in_both_splits": 0
+      }
+    },
+    "manuscript_comparison": {
+      "AISHELL-3": {
+        "expected_reference_clips": 47,
+        "expected_degraded_pairs": 1859,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "EARS": {
+        "expected_reference_clips": 14072,
+        "expected_degraded_pairs": 417495,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "HiFiTTS-clean": {
+        "expected_reference_clips": 2630,
+        "expected_degraded_pairs": 105200,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "VCTK-0.92": {
+        "expected_reference_clips": 140,
+        "expected_degraded_pairs": 5247,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "GuitarSet": {
+        "expected_reference_clips": 912,
+        "expected_degraded_pairs": 36472,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "MAESTRO-v3": {
+        "expected_reference_clips": 11485,
+        "expected_degraded_pairs": 424608,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "VocalSet-ordinary": {
+        "expected_reference_clips": 228,
+        "expected_degraded_pairs": 9119,
+        "reference_difference": 0,
+        "pair_difference": 0
+      },
+      "Total": {
+        "expected_reference_clips": 29514,
+        "expected_degraded_pairs": 1000000,
+        "reference_difference": 0,
+        "pair_difference": 0
+      }
+    },
+    "exact_match": true,
+    "duplicate_pair_rows": 0,
+    "physical_metadata_rows": {
+      "train": 964965,
+      "valid": 35035
+    },
+    "matches_preexisting_input_lock": true
+  },
+  "curated": {
+    "directory": "/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1/mixed_dev_v1",
+    "files": {
+      "train.caption.jsonl": {
+        "rows": 413409,
+        "bytes": 436555755,
+        "sha256": "49bb3911beaad015113594a9f4ae97840443912a9688523ebb94ecf4d3830457"
+      },
+      "train.metadata.jsonl": {
+        "rows": 413409,
+        "bytes": 10702956923,
+        "sha256": "3c1e4c206abf4e72ec8ed706efbc9bcc8408e2ab8de4bdf4517b4d2a111850a0"
+      },
+      "valid.caption.jsonl": {
+        "rows": 960,
+        "bytes": 1011747,
+        "sha256": "f8ef6fb5ea9856c3cd1bed1c7f1f7223a03f6c1f43b8b445e3c4b0492b04e6c8"
+      },
+      "valid.metadata.jsonl": {
+        "rows": 960,
+        "bytes": 23928505,
+        "sha256": "fe7ed01407317c930980bf4125566bbdb236efbbf60f28c8ca1feaa98c57a8b8"
+      },
+      "train.balanced.jsonl": {
+        "rows": 434200,
+        "bytes": 457700475,
+        "sha256": "56904161a6fd6bd6b24b146073c0a5e3a77011a2f33a612f5be95aa05e1e8ce0"
+      },
+      "train.balanced.ids.jsonl": {
+        "rows": 434200,
+        "bytes": 17281160,
+        "sha256": "bd6c2f3bee30843f410bae1a97366c0750a93b3ad20139a10c975051d4937e6a"
+      },
+      "SHA256SUMS": {
+        "bytes": 686,
+        "sha256": "3fc3c73202b9cd06a2be83aae4d79b1431e60ea55d4f9b64ce8828eddad2afb8"
+      }
+    },
+    "counts": {
+      "AISHELL-3": {
+        "unique_training_pairs": 654,
+        "balanced_training_rows": 722,
+        "validation_pairs": 80,
+        "unique_training_identity_pairs": 31,
+        "balanced_training_identity_rows": 62,
+        "validation_identity_pairs": 8,
+        "unique_degraded_training_pairs": 623,
+        "degraded_balanced_training_rows": 660,
+        "degraded_validation_pairs": 72,
+        "unique_training_reference_clips": 31,
+        "unique_validation_reference_clips": 15
+      },
+      "EARS": {
+        "unique_training_pairs": 194210,
+        "balanced_training_rows": 204851,
+        "validation_pairs": 200,
+        "unique_training_identity_pairs": 12491,
+        "balanced_training_identity_rows": 22981,
+        "validation_identity_pairs": 20,
+        "unique_degraded_training_pairs": 181719,
+        "degraded_balanced_training_rows": 181870,
+        "degraded_validation_pairs": 180,
+        "unique_training_reference_clips": 12491,
+        "unique_validation_reference_clips": 200
+      },
+      "HiFiTTS-clean": {
+        "unique_training_pairs": 49938,
+        "balanced_training_rows": 50117,
+        "validation_pairs": 80,
+        "unique_training_identity_pairs": 2515,
+        "balanced_training_identity_rows": 2689,
+        "validation_identity_pairs": 8,
+        "unique_degraded_training_pairs": 47423,
+        "degraded_balanced_training_rows": 47428,
+        "degraded_validation_pairs": 72,
+        "unique_training_reference_clips": 2515,
+        "unique_validation_reference_clips": 80
+      },
+      "VCTK-0.92": {
+        "unique_training_pairs": 2309,
+        "balanced_training_rows": 2551,
+        "validation_pairs": 120,
+        "unique_training_identity_pairs": 122,
+        "balanced_training_identity_rows": 244,
+        "validation_identity_pairs": 12,
+        "unique_degraded_training_pairs": 2187,
+        "degraded_balanced_training_rows": 2307,
+        "degraded_validation_pairs": 108,
+        "unique_training_reference_clips": 122,
+        "unique_validation_reference_clips": 15
+      },
+      "GuitarSet": {
+        "unique_training_pairs": 12155,
+        "balanced_training_rows": 12720,
+        "validation_pairs": 160,
+        "unique_training_identity_pairs": 640,
+        "balanced_training_identity_rows": 1194,
+        "validation_identity_pairs": 16,
+        "unique_degraded_training_pairs": 11515,
+        "degraded_balanced_training_rows": 11526,
+        "degraded_validation_pairs": 144,
+        "unique_training_reference_clips": 640,
+        "unique_validation_reference_clips": 24
+      },
+      "MAESTRO-v3": {
+        "unique_training_pairs": 152641,
+        "balanced_training_rows": 161621,
+        "validation_pairs": 160,
+        "unique_training_identity_pairs": 8095,
+        "balanced_training_identity_rows": 16072,
+        "validation_identity_pairs": 16,
+        "unique_degraded_training_pairs": 144546,
+        "degraded_balanced_training_rows": 145549,
+        "degraded_validation_pairs": 144,
+        "unique_training_reference_clips": 8095,
+        "unique_validation_reference_clips": 83
+      },
+      "VocalSet-ordinary": {
+        "unique_training_pairs": 1502,
+        "balanced_training_rows": 1618,
+        "validation_pairs": 160,
+        "unique_training_identity_pairs": 89,
+        "balanced_training_identity_rows": 178,
+        "validation_identity_pairs": 16,
+        "unique_degraded_training_pairs": 1413,
+        "degraded_balanced_training_rows": 1440,
+        "degraded_validation_pairs": 144,
+        "unique_training_reference_clips": 89,
+        "unique_validation_reference_clips": 43
+      },
+      "Total": {
+        "unique_training_pairs": 413409,
+        "balanced_training_rows": 434200,
+        "validation_pairs": 960,
+        "unique_training_identity_pairs": 23983,
+        "balanced_training_identity_rows": 43420,
+        "validation_identity_pairs": 96,
+        "unique_degraded_training_pairs": 389426,
+        "degraded_balanced_training_rows": 390780,
+        "degraded_validation_pairs": 864,
+        "unique_training_reference_clips": 23983,
+        "unique_validation_reference_clips": 460
+      }
+    },
+    "balanced_repeated_exposures": 20791
+  },
+  "reproduce": "python3 scripts/verify_table2_corpus_statistics.py",
+  "original_hash_provenance": "https://github.com/hbjk0305/LMushra/blob/e554eea9d94010a8ead30f88573123df4e5f4ae4/recipes/production/phase1_real_speech_music_v2/configs/input_lock.json"
+}
