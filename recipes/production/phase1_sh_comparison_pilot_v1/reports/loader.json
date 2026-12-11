@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "pairs": 54,
+  "plugin_sha256": "c8029ed9c497ef6517295a9f3413ff1fca594f481dcad500ee0eb5c8db5c18da",
+  "schema": "messages/audios; two JSON target fields",
+  "backend": "strict ms-swift dataset loader, 44.1 kHz decoder, DAC collator; no optimizer or model invocation"
+}

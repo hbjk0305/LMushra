@@ -1,0 +1,28 @@
+{
+  "vetted_shortlist": "neighbors2",
+  "near_pairs": 3302,
+  "vetoed_pairs_seen_across_rounds": 15,
+  "decisions": {
+    "distinct": 3302
+  },
+  "coverage": "All pairs of distinct descriptions from different classes at sentence cosine >=0.70 plus at least the top 24 where available per class comparison.",
+  "complete_cross_class_comparisons": 1733600,
+  "caption_controls_passed": 14,
+  "caption_controls_total": 14,
+  "style_controls_passed": 13,
+  "style_controls_total": 13,
+  "pair_controls_passed": 11,
+  "pair_controls_total": 12,
+  "combined_pair_controls_passed": 12,
+  "loader_examples": 40,
+  "training_rows": 2100,
+  "expected_nonidentity_renders": 100,
+  "training_files_sha256": {
+    "main.metadata.jsonl": "3d95056d4a6049c58c9ec7a49a9c1df486acc6ca17fc25ba396893a808568578",
+    "main.rubric.jsonl": "1282f654f9c96e4451024742a471581a42150280b90dc712f92f98994ff554e1",
+    "supplement.metadata.jsonl": "4821430e2758ff7d402f9740fd5c754e502d4549d4c47c7b140acc5445011f90",
+    "supplement.rubric.jsonl": "af18bfcddf1bfac66b3d459378c1b37ee95584353db5c70e3348ff10662abe02"
+  },
+  "source_groups": 374,
+  "near_review_sha256": "9e4d858d35d40e9f242914667f9627088de13d42f7af4930b94ab652b7ee1ed0"
+}

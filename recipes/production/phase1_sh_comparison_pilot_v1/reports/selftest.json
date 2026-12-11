@@ -1,0 +1,6 @@
+{
+  "scorer_contract_cases": 6,
+  "bit_exact_render_conditions": 40,
+  "within_1db_controls": 15,
+  "all_passed": true
+}

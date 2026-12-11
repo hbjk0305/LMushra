@@ -38,7 +38,11 @@ Thumbs.db
 .env.*
 
 # Local data, checkpoints, logs
-/data/
+**/data/
+!/data/
+/data/*
+!/data/mushra-sample/
+
 /output/
 /models/
 *.log
@@ -49,3 +53,17 @@ lightning_logs/
 /.aws/
 /.codex/
 /.agents/
+
+# ODAQ eval outputs
+/eval/odaq/requests.local.jsonl
+/eval/odaq/severity_*.jsonl
+/eval/odaq/*--*--*/
+
+# Synthetic dataset generation
+*.py[cod]
+*.egg-info/
+.cache/
+outputs/
+build/
+dist/
+.DS_Store

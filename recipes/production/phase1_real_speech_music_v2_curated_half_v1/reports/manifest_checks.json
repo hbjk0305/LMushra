@@ -1,0 +1,19 @@
+{
+  "unique": {
+    "LP": 105786,
+    "QN": 105786,
+    "SH": 105786,
+    "UN": 105786,
+    "none": 25872
+  },
+  "exposures": {
+    "QN": 105786,
+    "SH": 105786,
+    "LP": 105786,
+    "UN": 105786,
+    "none": 47016
+  },
+  "identities_twice": 21144,
+  "input_schema_and_order": true,
+  "source_separation": true
+}

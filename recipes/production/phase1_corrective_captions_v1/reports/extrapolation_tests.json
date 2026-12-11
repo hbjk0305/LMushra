@@ -1,0 +1,139 @@
+{
+  "verified_target_settings": [
+    [
+      "LP_Bad",
+      10,
+      3438.5986180143063
+    ],
+    [
+      "LP_Bad",
+      13,
+      3805.1885076979042
+    ],
+    [
+      "LP_Bad",
+      16,
+      4171.778397381502
+    ],
+    [
+      "LP_Bad",
+      19,
+      4538.3682870651
+    ],
+    [
+      "SH_Bad",
+      16,
+      0.9383153569594255
+    ],
+    [
+      "SH_Bad",
+      17,
+      0.9124293785310741
+    ],
+    [
+      "SH_Bad",
+      18,
+      0.8865434001027227
+    ],
+    [
+      "SH_Bad",
+      19,
+      0.8606574216743714
+    ],
+    [
+      "UN_Bad",
+      10,
+      506.3405808860924
+    ],
+    [
+      "UN_Bad",
+      13,
+      587.7359900782709
+    ],
+    [
+      "UN_Bad",
+      16,
+      682.2158979017228
+    ],
+    [
+      "UN_Bad",
+      19,
+      791.8836675083865
+    ],
+    [
+      "QN_Bad",
+      14,
+      0.4232596347190156
+    ],
+    [
+      "QN_Bad",
+      16,
+      1.0195733728258098
+    ],
+    [
+      "QN_Bad",
+      18,
+      1.615887110932604
+    ],
+    [
+      "QN_Bad",
+      19,
+      1.9140439799860012
+    ],
+    [
+      "SH_Excellent",
+      81,
+      0.08183295417614551
+    ],
+    [
+      "SH_Excellent",
+      83,
+      0.06545336366590825
+    ],
+    [
+      "SH_Excellent",
+      85,
+      0.04907377315567098
+    ],
+    [
+      "SH_Excellent",
+      87,
+      0.03269418264543371
+    ]
+  ],
+  "control_examples": [
+    {
+      "cell": "LP_Bad",
+      "pair": "6aabc26acdf6c903bd0b3932",
+      "bit_exact_regeneration": true,
+      "original_bounded_generator_agrees_at_endpoint": true
+    },
+    {
+      "cell": "SH_Bad",
+      "pair": "ebb9bbc4e912ae676775482f",
+      "bit_exact_regeneration": true,
+      "original_bounded_generator_agrees_at_endpoint": true
+    },
+    {
+      "cell": "UN_Bad",
+      "pair": "45c8dfeec4c7048e1c720cc7",
+      "bit_exact_regeneration": true,
+      "original_bounded_generator_agrees_at_endpoint": true
+    },
+    {
+      "cell": "QN_Bad",
+      "pair": "686a49b9e3df2c350b6c3e3f",
+      "bit_exact_regeneration": true,
+      "original_bounded_generator_agrees_at_endpoint": true
+    },
+    {
+      "cell": "SH_Excellent",
+      "pair": "d5faf6f3ae2752513b91692c",
+      "bit_exact_regeneration": true,
+      "original_bounded_generator_agrees_at_endpoint": true
+    }
+  ],
+  "unmodified_calibrator_returns_null_outside_support": true,
+  "count": 100,
+  "mapping_table_sha256": "a3c8a64d935b8ef9a70ee8e4783b2ca4468f0f400b2ddcbe129ee2bd5b2a7dd5"
+}

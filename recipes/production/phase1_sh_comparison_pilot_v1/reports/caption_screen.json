@@ -1,0 +1,20 @@
+{
+  "texts": 1594,
+  "new_unique": 35,
+  "maxima": {
+    "LP/SH": 0.7777124047279358,
+    "LP/UN": 0.7724506855010986,
+    "LP/QN": 0.7767289876937866,
+    "LP/none": 0.5516835451126099,
+    "SH/UN": 0.7747932076454163,
+    "SH/QN": 0.7741607427597046,
+    "SH/none": 0.7714968919754028,
+    "UN/QN": 0.7793000340461731,
+    "UN/none": 0.6484383940696716,
+    "QN/none": 0.7224544882774353
+  },
+  "nearest_new_max": 0.7714968919754028,
+  "new_above_090": 0,
+  "nearest_checks": 140,
+  "method": "Offline sentence embeddings plus lexical and directed waveform evidence. Similarity is a review signal."
+}
