@@ -17,6 +17,9 @@ PYTHON_BIN="${SWIFT_PYTHON:-python}"
 DATA_ROOT="/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v2_curated_half_v1"
 DATASET_DIR="${NISQA_DATASET_DIR:-$DATA_ROOT/mixed_dev_v1}"
 DATASET_DIR="$(cd "$DATASET_DIR" && pwd)"
+
+# shellcheck source=scripts/audiolm_data_dir.sh
+source "$REPO_ROOT/scripts/audiolm_data_dir.sh"
 AUDIO_ROOT="${NISQA_AUDIO_ROOT:-/scratch/tingyup2/projects/AudioLM/production/phase1_real_speech_music_v1}"
 export PYTHONPATH="${REPO_ROOT}/ms-swift:${REPO_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
 export NUMBA_CACHE_DIR="${NUMBA_CACHE_DIR:-/tmp/lmushra-numba}"

@@ -41,6 +41,17 @@ checkpoints under `output/serial-<encoder>-stage1.*/` and
 
 For evaluation, see [eval/odaq/README.md](eval/odaq/README.md).
 
+### [Optional] Projector-only CE and auxilliary loss warmup training
+For DAC/EnCodec, early joint SFT (random projector + LoRA) can look unstable or
+ignore audio. A staged **projector-only CE warmup** before
+full quality-description SFT is documented in
+[`docs/projector_warmup_plan.md`](docs/projector_warmup_plan.md).
+
+```bash
+# Stage 1a: frozen LLM, trainable projector, single-audio NISQA captions.
+bash scripts/train_projector_warmup.sh dac
+```
+
 ## Synthetic dataset releases
 
 [Corrective captions and the SH comparison pilot](docs/corrective_dataset_releases.md) lists the NNN training and validation paths, output fields, and matched baseline.
