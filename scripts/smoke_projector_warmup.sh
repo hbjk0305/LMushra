@@ -1,21 +1,37 @@
 #!/usr/bin/env bash
-# Two-step smoke test for projector-only DAC warmup.
-# Same device layout as train_projector_warmup.sh: GPUs 0,1, two processes,
-# per-device batch 1, gradient accumulation 4 (effective batch 8).
+# Two-step smoke for AudioLM artifact projector warmup on GPUs 2,3.
+#
+# Uses the real 24k settings: artifact model/loss, 5s crop, per-device batch 2,
+# grad-accum 2. On OOM, retry with PER_DEVICE_BATCH=1 ACCUM via EFFECTIVE_BATCH,
+# or shorten AUDIO_CROP_SECONDS toward 3.
 #
 #   bash scripts/smoke_projector_warmup.sh
+#   PER_DEVICE_BATCH=1 bash scripts/smoke_projector_warmup.sh
+#   AUDIO_CROP_SECONDS=3 bash scripts/smoke_projector_warmup.sh
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 PYTHON_BIN="${SWIFT_PYTHON:-$REPO_ROOT/.venv/bin/python}"
 export SWIFT_PYTHON="$PYTHON_BIN"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1}"
+
+# shellcheck source=scripts/audiolm_data_dir.sh
+source "$REPO_ROOT/scripts/audiolm_data_dir.sh"
+
+DATASET_DIR="${AUDIOLM_WARMUP_DIR:-$AUDIOLM_DATA_DIR/projector-warmup-24k}"
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-2,3}"
 export NPROC_PER_NODE="${NPROC_PER_NODE:-2}"
 export AUDIO_PROBE_INTERVAL=2
 export AUDIO_PROBE_EXAMPLES=2
 export PROJECTOR_ZERO_INIT_LAST=1
+export AUDIO_CROP_SECONDS="${AUDIO_CROP_SECONDS:-5}"
+export ARTIFACT_HEADS="${ARTIFACT_HEADS:-1}"
+export ARTIFACT_CLS_WEIGHT="${ARTIFACT_CLS_WEIGHT:-1}"
+export ARTIFACT_REG_WEIGHT="${ARTIFACT_REG_WEIGHT:-0.5}"
+export PER_DEVICE_BATCH="${PER_DEVICE_BATCH:-2}"
+export EFFECTIVE_BATCH="${EFFECTIVE_BATCH:-8}"
+export CAPTION_TASK=ab
 
-SMOKE_ROOT="$REPO_ROOT/output/dac-projector-warmup-smoke"
+SMOKE_ROOT="$REPO_ROOT/output/dac-artifact-projector-warmup-smoke"
 DATA_DIR="$SMOKE_ROOT/data"
 RUN_DIR="$SMOKE_ROOT/run"
 LOG="$SMOKE_ROOT/smoke.log"
@@ -23,24 +39,32 @@ mkdir -p "$DATA_DIR" "$RUN_DIR"
 rm -rf "$RUN_DIR"
 mkdir -p "$RUN_DIR"
 
+if [[ ! -s "$DATASET_DIR/train.jsonl" || ! -s "$DATASET_DIR/valid.jsonl" ]]; then
+  echo "Missing $DATASET_DIR/{train,valid}.jsonl" >&2
+  exit 2
+fi
+
 "$PYTHON_BIN" - <<PY
 import json
 from pathlib import Path
-src = Path("$REPO_ROOT/data/nisqa-pretrain")
+src = Path("$DATASET_DIR")
 dst = Path("$DATA_DIR")
+dst.mkdir(parents=True, exist_ok=True)
 def take(name, n):
     rows = []
     for line in (src / name).read_text().splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
-        if len(row.get("audios") or []) != 1:
+        if len(row.get("audios") or []) != 2:
+            continue
+        if "degradation" not in (row.get("chat_template_kwargs") or {}):
             continue
         rows.append(row)
         if len(rows) == n:
             break
     if len(rows) < n:
-        raise SystemExit(f"needed {n} single-audio rows in {name}, found {len(rows)}")
+        raise SystemExit(f"needed {n} two-audio rows in {name}, found {len(rows)}")
     (dst / name).write_text("".join(json.dumps(r) + "\n" for r in rows))
 take("train.jsonl", 4)
 take("valid.jsonl", 2)
@@ -48,8 +72,8 @@ print(f"smoke data: {dst}")
 PY
 
 set -o pipefail
-NISQA_DATASET_DIR="$DATA_DIR" \
-  bash "$REPO_ROOT/scripts/train_projector_warmup.sh" dac \
+AUDIOLM_WARMUP_DIR="$DATA_DIR" \
+  bash "$REPO_ROOT/scripts/train_projector_warmup.sh" \
   --max_steps 2 \
   --eval_steps 2 \
   --save_steps 2 \
@@ -80,8 +104,12 @@ weights = list(run.rglob("multi_modal_projector.pt"))
 if not weights:
     raise SystemExit(f"smoke failed: no projector checkpoint under {run}")
 state = torch.load(weights[0], map_location="cpu", weights_only=True)
-last = state.get("3.weight")
+# ArtifactProjector nests the language MLP under language_projector.
+last = state.get("language_projector.3.weight")
 if last is None or not last.abs().sum():
     raise SystemExit("smoke failed: projector final layer did not train")
-print(f"smoke ok: trainable={len(names)} projector={weights[0]}")
+if "family_head.weight" not in state or "severity_head.weight" not in state:
+    raise SystemExit("smoke failed: artifact heads missing from checkpoint")
+print(f"smoke ok: trainable={len(names)} projector={weights[0]} "
+      f"crop='$AUDIO_CROP_SECONDS' batch='$PER_DEVICE_BATCH'")
 PY

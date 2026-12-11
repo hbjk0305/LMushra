@@ -24,8 +24,22 @@ from swift.template.vision_utils import load_audio
 SAMPLE_RATE = 44100
 HOP_LENGTH = 512
 LATENT_DIM = 1024
-POOL_SIZE = 4
 MAX_AUDIO_SECONDS = 30
+
+
+def dac_pool_size() -> int:
+    """Temporal pool after the DAC encoder. Default 4. Override with DAC_POOL_SIZE."""
+    raw = os.environ.get('DAC_POOL_SIZE', '4')
+    try:
+        size = int(raw)
+    except ValueError as exc:
+        raise ValueError(f'DAC_POOL_SIZE must be a positive integer, got {raw!r}') from exc
+    if size < 1:
+        raise ValueError(f'DAC_POOL_SIZE must be a positive integer, got {size}')
+    return size
+
+
+POOL_SIZE = dac_pool_size()
 
 
 class DacQwenLoader(ModelLoader):
@@ -44,14 +58,15 @@ class DacQwenLoader(ModelLoader):
         codec = dac.DAC.load(checkpoint).cpu().float().eval()
         if (codec.sample_rate, int(codec.hop_length), codec.latent_dim) != (SAMPLE_RATE, HOP_LENGTH, LATENT_DIM):
             raise ValueError('DAC_MODEL_PATH must contain the DAC 44kHz/8kbps encoder (44100 Hz, hop 512, dim 1024)')
-        model.audio_tower = DacAudioTower(codec.encoder, SAMPLE_RATE, HOP_LENGTH, POOL_SIZE).to(audio_device)
+        pool_size = dac_pool_size()
+        model.audio_tower = DacAudioTower(codec.encoder, SAMPLE_RATE, HOP_LENGTH, pool_size).to(audio_device)
         model.multi_modal_projector = DacProjector(LATENT_DIM, config.text_config.hidden_size).to(
             device=text_parameter.device, dtype=text_parameter.dtype)
         maybe_zero_init_last_linear(model.multi_modal_projector)
         load_projector_checkpoint(model.multi_modal_projector, model_dir)
         model.config.lmushra_dac = dict(
             sample_rate=SAMPLE_RATE, hop_length=HOP_LENGTH, latent_dim=LATENT_DIM,
-            pool_size=POOL_SIZE, model_type='44khz', model_bitrate='8kbps', tag='0.0.1',
+            pool_size=pool_size, model_type='44khz', model_bitrate='8kbps', tag='0.0.1',
             representation='encoder_pre_quantization')
         return model
 
@@ -66,6 +81,7 @@ class DacQwenTemplate(Qwen2AudioTemplate):
     def init_env_args(self):
         Template.init_env_args(self)
         self.sampling_rate = self.sample_rate
+        self.pool_size = dac_pool_size()
 
     def _encode(self, inputs):
         # Skip Qwen2AudioTemplate's mel feature extraction.
@@ -74,11 +90,15 @@ class DacQwenTemplate(Qwen2AudioTemplate):
             return encoded
         if inputs.chat_template_kwargs.get('sampling_rate', self.sample_rate) != self.sample_rate:
             raise ValueError(f'{self.codec_name} audio must be loaded at {self.sample_rate} Hz')
+        crop_seconds = os.environ.get('AUDIO_CROP_SECONDS')
+        crop_samples = int(float(crop_seconds) * self.sample_rate) if crop_seconds else None
         audios = []
         for source in inputs.audios:
             waveform = np.asarray(load_audio(source, sampling_rate=self.sample_rate), dtype=np.float32)
             if waveform.ndim != 1 or waveform.size == 0 or not np.isfinite(waveform).all():
                 raise ValueError(f'{self.codec_name} audio must be a nonempty finite mono waveform')
+            if crop_samples is not None and waveform.size > crop_samples:
+                waveform = waveform[:crop_samples]
             if waveform.size > self.sample_rate * self.max_audio_seconds:
                 raise ValueError(f'{self.codec_name} audio exceeds {self.max_audio_seconds} seconds; '
                                  'split the audio before training')

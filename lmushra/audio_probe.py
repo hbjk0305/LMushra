@@ -16,14 +16,24 @@ def should_probe(step: int, interval: int) -> bool:
     return interval > 0 and step > 0 and step % interval == 0
 
 
-def silence_waveforms(rows):
-    """Same tokens and captions, with each waveform replaced by zeros."""
+def silence_waveforms(rows, degraded_only=False):
+    """Same tokens and captions, with waveforms replaced by zeros.
+
+    When ``degraded_only`` is true (two-clip ref/degraded rows), only index-1
+    waveforms are zeroed so token counts stay valid.
+    """
     silenced = []
     for row in rows:
         if 'input_features' not in row:
             raise KeyError('encoded row has no input_features')
         updated = dict(row)
-        updated['input_features'] = [torch.zeros_like(torch.as_tensor(wave)) for wave in row['input_features']]
+        waves = [torch.as_tensor(wave) for wave in row['input_features']]
+        if degraded_only:
+            if len(waves) != 2:
+                raise ValueError(f'degraded_only silence expects 2 clips, got {len(waves)}')
+            updated['input_features'] = [waves[0], torch.zeros_like(waves[1])]
+        else:
+            updated['input_features'] = [torch.zeros_like(wave) for wave in waves]
         silenced.append(updated)
     return silenced
 
@@ -47,6 +57,47 @@ def derange_audios(records, seed=0):
         i, j = slots[dest]
         records[i]['audios'][j] = clips[source]
     return records
+
+
+def swap_degraded_audios(records, seed=0):
+    """Exchange only degraded clips (index 1). References and captions stay put."""
+    records = copy.deepcopy(records)
+    if len(records) < 2:
+        return records
+    for record in records:
+        if len(record.get('audios') or []) != 2:
+            raise ValueError('swap_degraded_audios expects exactly two audios per row')
+    degraded = [record['audios'][1] for record in records]
+    order = list(range(len(degraded)))
+    rng = random.Random(seed)
+    for _ in range(32):
+        rng.shuffle(order)
+        if all(source != dest for dest, source in enumerate(order)):
+            break
+    else:
+        order = order[1:] + order[:1]
+    for dest, source in enumerate(order):
+        records[dest]['audios'][1] = degraded[source]
+    return records
+
+
+def family_accuracy(logits: torch.Tensor, labels: torch.Tensor) -> float:
+    if logits.numel() == 0:
+        return float('nan')
+    return float((logits.argmax(dim=-1) == labels).float().mean().item())
+
+
+def severity_correlation(pred: torch.Tensor, target: torch.Tensor) -> float:
+    if pred.numel() < 2:
+        return float('nan')
+    pred = pred.detach().float().reshape(-1)
+    target = target.detach().float().reshape(-1)
+    pred_c = pred - pred.mean()
+    target_c = target - target.mean()
+    denom = pred_c.norm() * target_c.norm()
+    if float(denom) == 0.0:
+        return float('nan')
+    return float((pred_c * target_c).sum().item() / float(denom))
 
 
 def filter_by_audio_count(records, n_audios):
