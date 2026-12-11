@@ -52,3 +52,9 @@ The 960 pairs cover **480 speech and 480 music examples**. All 50 source groups 
 | **Total speech** | **480** | **Total music** | **480** |
 
 This split is for new training runs. Earlier project checkpoints may already have seen its validation sources. [Selection counts and overlap checks](examples/mixed_dev_v1/selection.json)
+
+## Per-corpus counts
+
+The [Table 2 statistics receipt](report_data/table2_corpus_statistics.json) includes the accepted production checkpoint and the full curated mixed split, with SHA-256 hashes for the inputs. It counts each saved reference clip once by WAV hash. For curated V2 it reports unique training pairs, balanced training rows, validation pairs, and identities in each column. [Manuscript LaTeX table](report_data/table2_corpus_statistics.tex)
+
+To reproduce the receipt on NNN from the repository root, run `python3 scripts/verify_table2_corpus_statistics.py`. The script reads the frozen manifests and writes JSON to standard output.
